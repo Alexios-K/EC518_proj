@@ -1,0 +1,28 @@
+job 9145419 on scc-yq2 at Mon Dec  7 15:58:43 EST 2026, largest k=32
+k1_s0 m=1: 44 failed episodes logged
+  seed 100000: stuck      {'max_cov': 0.551, 'final_cov': 0.551, 'block_move_last100_px': 0.0, 'block_turn_last100_rad': 0.0, 'contact_frac': 0.0, 'net_err_change_in_contact': 0.0, 'final_pos_err_px': 82.4, 'final_ang_err_rad': 2.341, 'pose_err_start': 3.165, 'pose_err_end': 3.165}
+  seed 100001: stuck      {'max_cov': 0.064, 'final_cov': 0.0, 'block_move_last100_px': 0.0, 'block_turn_last100_rad': 0.0, 'contact_frac': 1.0, 'net_err_change_in_contact': -1.741, 'final_pos_err_px': 207.2, 'final_ang_err_rad': 0.867, 'pose_err_start': 4.68, 'pose_err_end': 2.939}
+  seed 100002: overshoot  {'max_cov': 0.915, 'final_cov': 0.538, 'block_move_last100_px': 0.0, 'block_turn_last100_rad': 0.0, 'contact_frac': 0.31, 'net_err_change_in_contact': -0.683, 'final_pos_err_px': 23.0, 'final_ang_err_rad': 0.054, 'pose_err_start': 0.967, 'pose_err_end': 0.284}
+  seed 100003: stuck      {'max_cov': 0.364, 'final_cov': 0.159, 'block_move_last100_px': 0.0, 'block_turn_last100_rad': 0.0, 'contact_frac': 0.273, 'net_err_change_in_contact': -0.452, 'final_pos_err_px': 86.2, 'final_ang_err_rad': 0.038, 'pose_err_start': 1.352, 'pose_err_end': 0.901}
+  seed 100004: stuck      {'max_cov': 0.325, 'final_cov': 0.325, 'block_move_last100_px': 0.0, 'block_turn_last100_rad': 0.0, 'contact_frac': 0.0, 'net_err_change_in_contact': 0.0, 'final_pos_err_px': 143.7, 'final_ang_err_rad': 2.888, 'pose_err_start': 4.325, 'pose_err_end': 4.325}
+k8_s0 m=8: 30 failed episodes logged
+  seed 100000: other      {'max_cov': 0.551, 'final_cov': 0.055, 'block_move_last100_px': 43.4, 'block_turn_last100_rad': 0.165, 'contact_frac': 0.467, 'net_err_change_in_contact': -1.732, 'final_pos_err_px': 51.1, 'final_ang_err_rad': 0.922, 'pose_err_start': 3.165, 'pose_err_end': 1.433}
+  seed 100001: wrong_side {'max_cov': 0.065, 'final_cov': 0.0, 'block_move_last100_px': 2.0, 'block_turn_last100_rad': 0.002, 'contact_frac': 0.987, 'net_err_change_in_contact': 1.301, 'final_pos_err_px': 365.1, 'final_ang_err_rad': 2.356, 'pose_err_start': 4.706, 'pose_err_end': 6.007}
+  seed 100003: overshoot  {'max_cov': 0.945, 'final_cov': 0.428, 'block_move_last100_px': 13.9, 'block_turn_last100_rad': 0.267, 'contact_frac': 0.28, 'net_err_change_in_contact': -0.938, 'final_pos_err_px': 8.0, 'final_ang_err_rad': 0.339, 'pose_err_start': 1.352, 'pose_err_end': 0.42}
+  seed 100004: wrong_side {'max_cov': 0.341, 'final_cov': 0.0, 'block_move_last100_px': 13.8, 'block_turn_last100_rad': 0.029, 'contact_frac': 0.64, 'net_err_change_in_contact': 0.878, 'final_pos_err_px': 261.1, 'final_ang_err_rad': 2.59, 'pose_err_start': 4.325, 'pose_err_end': 5.202}
+  seed 100007: other      {'max_cov': 0.416, 'final_cov': 0.416, 'block_move_last100_px': 42.1, 'block_turn_last100_rad': 1.258, 'contact_frac': 0.643, 'net_err_change_in_contact': -4.564, 'final_pos_err_px': 30.3, 'final_ang_err_rad': 0.018, 'pose_err_start': 4.886, 'pose_err_end': 0.322}
+k32_s0 m=32: 49 failed episodes logged
+  seed 100000: other      {'max_cov': 0.567, 'final_cov': 0.0, 'block_move_last100_px': 61.4, 'block_turn_last100_rad': 0.215, 'contact_frac': 0.723, 'net_err_change_in_contact': 0.426, 'final_pos_err_px': 253.2, 'final_ang_err_rad': 1.059, 'pose_err_start': 3.165, 'pose_err_end': 3.591}
+  seed 100001: other      {'max_cov': 0.647, 'final_cov': 0.647, 'block_move_last100_px': 83.8, 'block_turn_last100_rad': 1.018, 'contact_frac': 0.653, 'net_err_change_in_contact': -4.464, 'final_pos_err_px': 7.7, 'final_ang_err_rad': 0.133, 'pose_err_start': 4.674, 'pose_err_end': 0.21}
+  seed 100002: re-run differs from eval log (success=False, final_cov=0.129 vs 0.088) -> skipped
+  seed 100003: re-run differs from eval log (success=False, final_cov=0.000 vs 0.310) -> skipped
+  seed 100004: wrong_side {'max_cov': 0.34, 'final_cov': 0.0, 'block_move_last100_px': 49.0, 'block_turn_last100_rad': 0.18, 'contact_frac': 0.917, 'net_err_change_in_contact': 0.976, 'final_pos_err_px': 294.5, 'final_ang_err_rad': 2.356, 'pose_err_start': 4.325, 'pose_err_end': 5.301}
+  seed 100005: wrong_side {'max_cov': 0.211, 'final_cov': 0.0, 'block_move_last100_px': 16.3, 'block_turn_last100_rad': 0.181, 'contact_frac': 0.85, 'net_err_change_in_contact': 0.828, 'final_pos_err_px': 265.3, 'final_ang_err_rad': 2.61, 'pose_err_start': 4.435, 'pose_err_end': 5.263}
+  seed 100006: other      {'max_cov': 0.144, 'final_cov': 0.0, 'block_move_last100_px': 186.2, 'block_turn_last100_rad': 0.284, 'contact_frac': 0.793, 'net_err_change_in_contact': -0.47, 'final_pos_err_px': 191.6, 'final_ang_err_rad': 2.038, 'pose_err_start': 4.427, 'pose_err_end': 3.954}
+
+counts (heuristic):
+config               stuck  wrong_side   overshoot       other
+k1_s0_m1                 4           0           1           0
+k8_s0_m8                 0           2           1           2
+k32_s0_m32               0           2           0           3
+done at Mon Dec  7 16:00:05 EST 2026

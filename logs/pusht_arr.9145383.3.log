@@ -1,0 +1,318 @@
+task 3 of job 9145383 on scc-215 at Mon Dec  7 14:58:21 EST 2026: K=8 SEED=1 MODES=1,4,8,ens STEPS=50000
+NVIDIA A40
+NVIDIA A40
+NVIDIA A40
+NVIDIA A40
+device=cuda args={'k': 8, 'steps': 50000, 'bs': 256, 'lr': 0.0003, 'wd': 1e-06, 'warmup': 500, 'ema': 0.999, 'seed': 1, 'data': 'data/pusht/pusht_cchi_v7_replay.zarr', 'out': 'ckpt/k8_s1.pt.partial', 'log_every': 500}
+206 episodes, 25650 steps
+params: 3.74M
+{"step": 500, "loss": 0.14111856174468995, "loss_a0": 0.11383681620657445, "lr": 0.0002999259840548597, "min": 0.31184404293696083}
+{"step": 1000, "loss": 0.08584975112974644, "loss_a0": 0.05241483225673437, "lr": 0.0002997040092642407, "min": 0.5589084148406982}
+{"step": 1500, "loss": 0.07180752129852772, "loss_a0": 0.044644526422023774, "lr": 0.000299334294690462, "min": 0.8061199863751729}
+{"step": 2000, "loss": 0.0635030318647623, "loss_a0": 0.040537361785769464, "lr": 0.0002988172051971717, "min": 1.0533859570821127}
+{"step": 2500, "loss": 0.05818335119634867, "loss_a0": 0.03777501741051674, "lr": 0.00029815325108927063, "min": 1.3006906668345133}
+{"step": 3000, "loss": 0.0539257976859808, "loss_a0": 0.035722658142447475, "lr": 0.0002973430876093033, "min": 1.5480249842007956}
+{"step": 3500, "loss": 0.050258815459907055, "loss_a0": 0.03385398095101118, "lr": 0.0002963875142908121, "min": 1.7953589320182801}
+{"step": 4000, "loss": 0.04770368519425392, "loss_a0": 0.0325474938377738, "lr": 0.00029528747416929463, "min": 2.042637753486633}
+{"step": 4500, "loss": 0.04545211388915777, "loss_a0": 0.03159627169370651, "lr": 0.0002940440528515414, "min": 2.2899320324261985}
+{"step": 5000, "loss": 0.04339385341107845, "loss_a0": 0.03039231238514185, "lr": 0.00029265847744427303, "min": 2.5371727108955384}
+{"step": 5500, "loss": 0.04164662339538336, "loss_a0": 0.02931663413718343, "lr": 0.0002911321153431338, "min": 2.784397745132446}
+{"step": 6000, "loss": 0.04016793478280306, "loss_a0": 0.02851336548104882, "lr": 0.00028946647288323766, "min": 3.031576867898305}
+{"step": 6500, "loss": 0.038484430208802226, "loss_a0": 0.0276450467184186, "lr": 0.00028766319385259713, "min": 3.278777849674225}
+{"step": 7000, "loss": 0.03742624554038048, "loss_a0": 0.027020103998482228, "lr": 0.00028572405786990294, "min": 3.5259286443392437}
+{"step": 7500, "loss": 0.03625601879507303, "loss_a0": 0.02626002897694707, "lr": 0.00028365097862825513, "min": 3.7730581601460775}
+{"step": 8000, "loss": 0.03525934162735939, "loss_a0": 0.025779170732945205, "lr": 0.0002814460020065795, "min": 4.020156435171763}
+{"step": 8500, "loss": 0.034077147748321296, "loss_a0": 0.025153254754841328, "lr": 0.0002791113040505915, "min": 4.2672746499379475}
+{"step": 9000, "loss": 0.033547115910798314, "loss_a0": 0.024840675838291644, "lr": 0.00027664918882530225, "min": 4.514376894632975}
+{"step": 9500, "loss": 0.03232561253011226, "loss_a0": 0.02413235606253147, "lr": 0.00027406208614118424, "min": 4.761450044314066}
+{"step": 10000, "loss": 0.031331633891910314, "loss_a0": 0.023641068276017904, "lr": 0.0002713525491562421, "min": 5.008498315016428}
+{"step": 10500, "loss": 0.030764691062271594, "loss_a0": 0.023200202714651823, "lr": 0.00026852325185635354, "min": 5.255567729473114}
+{"step": 11000, "loss": 0.03004411041736603, "loss_a0": 0.022878348626196386, "lr": 0.00026557698641636835, "min": 5.502611513932546}
+{"step": 11500, "loss": 0.02928942232951522, "loss_a0": 0.02239287782460451, "lr": 0.0002625166604445689, "min": 5.749641807874044}
+{"step": 12000, "loss": 0.02867178615927696, "loss_a0": 0.022100860457867383, "lr": 0.0002593452941132117, "min": 5.996646062533061}
+{"step": 12500, "loss": 0.02799831547960639, "loss_a0": 0.0216777268871665, "lr": 0.00025606601717798207, "min": 6.243669132391612}
+{"step": 13000, "loss": 0.027254271745681763, "loss_a0": 0.021137950696051122, "lr": 0.0002526820658893033, "min": 6.490680090586344}
+{"step": 13500, "loss": 0.027022801022976637, "loss_a0": 0.02103087041899562, "lr": 0.00024919677979854776, "min": 6.7376559495925905}
+{"step": 14000, "loss": 0.026280930787324904, "loss_a0": 0.02063424842059612, "lr": 0.0002456135984623034, "min": 6.984665008385976}
+{"step": 14500, "loss": 0.025877885568886996, "loss_a0": 0.0203512248583138, "lr": 0.00024193605804794646, "min": 7.231648464997609}
+{"step": 15000, "loss": 0.025343042232096196, "loss_a0": 0.02001469861716032, "lr": 0.00023816778784387094, "min": 7.478622627258301}
+{"step": 15500, "loss": 0.02484837520495057, "loss_a0": 0.0197418224029243, "lr": 0.0002343125066778196, "min": 7.725632107257843}
+{"step": 16000, "loss": 0.024396621074527503, "loss_a0": 0.01946463471278548, "lr": 0.0002303740192468495, "min": 7.972624373435974}
+{"step": 16500, "loss": 0.024027237437665463, "loss_a0": 0.019207830637693404, "lr": 0.00022635621236255567, "min": 8.219613989194235}
+{"step": 17000, "loss": 0.0234941157028079, "loss_a0": 0.018882330425083638, "lr": 0.00022226305111525726, "min": 8.466594624519349}
+{"step": 17500, "loss": 0.023196685429662467, "loss_a0": 0.018728031296283008, "lr": 0.00021809857496093199, "min": 8.7135613600413}
+{"step": 18000, "loss": 0.022934174071997403, "loss_a0": 0.018575206292793155, "lr": 0.00021386689373476087, "min": 8.960548230012257}
+{"step": 18500, "loss": 0.022323778234422206, "loss_a0": 0.01811468251608312, "lr": 0.00020957218359521706, "min": 9.207521212100982}
+{"step": 19000, "loss": 0.02209355790540576, "loss_a0": 0.018064309714362025, "lr": 0.0002052186829027017, "min": 9.45448739528656}
+{"step": 19500, "loss": 0.021731767170131207, "loss_a0": 0.01779401614330709, "lr": 0.00020081068803679366, "min": 9.701428882280986}
+{"step": 20000, "loss": 0.02136346260458231, "loss_a0": 0.017469236267730594, "lr": 0.0001963525491562421, "min": 9.94840094645818}
+{"step": 20500, "loss": 0.020993563789874315, "loss_a0": 0.017296633401885628, "lr": 0.00019184866590588439, "min": 10.195364360014597}
+{"step": 21000, "loss": 0.02065710238367319, "loss_a0": 0.017106075700372456, "lr": 0.00018730348307472824, "min": 10.44232827425003}
+{"step": 21500, "loss": 0.020439022932201623, "loss_a0": 0.016903316412121058, "lr": 0.0001827214862094814, "min": 10.68928564786911}
+{"step": 22000, "loss": 0.02011301451548934, "loss_a0": 0.016749359358102085, "lr": 0.0001781071971878587, "min": 10.936236015955608}
+{"step": 22500, "loss": 0.01967785220220685, "loss_a0": 0.01637515214458108, "lr": 0.00017346516975603462, "min": 11.183206148942311}
+{"step": 23000, "loss": 0.01950665597245097, "loss_a0": 0.016419906409457327, "lr": 0.00016879998503464561, "min": 11.430165910720826}
+{"step": 23500, "loss": 0.019191989555954934, "loss_a0": 0.016140468634665013, "lr": 0.00016411624699777714, "min": 11.677111554145814}
+{"step": 24000, "loss": 0.018962364807724952, "loss_a0": 0.016056509777903558, "lr": 0.000159418577929397, "min": 11.924080049991607}
+{"step": 24500, "loss": 0.01864251807704568, "loss_a0": 0.015844129122793673, "lr": 0.00015471161386171922, "min": 12.171041977405547}
+{"step": 25000, "loss": 0.018384724978357553, "loss_a0": 0.015547313548624516, "lr": 0.00015, "min": 12.418015070756276}
+{"step": 25500, "loss": 0.018201454462483526, "loss_a0": 0.01550285728648305, "lr": 0.00014528838613828076, "min": 12.664930506547291}
+{"step": 26000, "loss": 0.017847866365686058, "loss_a0": 0.015288961129263043, "lr": 0.000140581422070603, "min": 12.911849276224773}
+{"step": 26500, "loss": 0.017633985655382274, "loss_a0": 0.015118758715689183, "lr": 0.00013588375300222283, "min": 13.158808485666912}
+{"step": 27000, "loss": 0.017487095391377806, "loss_a0": 0.015074335722252726, "lr": 0.00013120001496535436, "min": 13.405715239048003}
+{"step": 27500, "loss": 0.017141889544203877, "loss_a0": 0.014815789580345153, "lr": 0.00012653483024396535, "min": 13.65265972216924}
+{"step": 28000, "loss": 0.016971601104363798, "loss_a0": 0.014645482214167714, "lr": 0.00012189280281214133, "min": 13.89961165189743}
+{"step": 28500, "loss": 0.016857041198760272, "loss_a0": 0.014675563860684634, "lr": 0.00011727851379051865, "min": 14.146533799171447}
+{"step": 29000, "loss": 0.01649711477011442, "loss_a0": 0.01436386139690876, "lr": 0.00011269651692527176, "min": 14.393476561705272}
+{"step": 29500, "loss": 0.016324630837887526, "loss_a0": 0.014318440329283475, "lr": 0.00010815133409411559, "min": 14.640401518344879}
+{"step": 30000, "loss": 0.016116403637453914, "loss_a0": 0.014123866368085146, "lr": 0.0001036474508437579, "min": 14.887607371807098}
+{"step": 30500, "loss": 0.01590764188952744, "loss_a0": 0.01407249334268272, "lr": 9.918931196320629e-05, "min": 15.134584947427113}
+{"step": 31000, "loss": 0.015675222845748068, "loss_a0": 0.013911281690001488, "lr": 9.478131709729834e-05, "min": 15.381547458966573}
+{"step": 31500, "loss": 0.015574730833992361, "loss_a0": 0.013769515169784427, "lr": 9.042781640478291e-05, "min": 15.62848273118337}
+{"step": 32000, "loss": 0.015377595983445645, "loss_a0": 0.0136832826603204, "lr": 8.613310626523915e-05, "min": 15.875393776098887}
+{"step": 32500, "loss": 0.015295117527246476, "loss_a0": 0.01365278278850019, "lr": 8.190142503906798e-05, "min": 16.122345769405364}
+{"step": 33000, "loss": 0.015030263241380452, "loss_a0": 0.01351543116942048, "lr": 7.773694888474267e-05, "min": 16.369305352369945}
+{"step": 33500, "loss": 0.014873699337244034, "loss_a0": 0.013382384531199932, "lr": 7.364378763744429e-05, "min": 16.616252322991688}
+{"step": 34000, "loss": 0.014860216559842229, "loss_a0": 0.013321596214547753, "lr": 6.962598075315052e-05, "min": 16.863207296530405}
+{"step": 34500, "loss": 0.01463720478117466, "loss_a0": 0.013276327978819608, "lr": 6.568749332218044e-05, "min": 17.110127822558084}
+{"step": 35000, "loss": 0.014450320331379772, "loss_a0": 0.013067069189622998, "lr": 6.183221215612904e-05, "min": 17.35705619653066}
+{"step": 35500, "loss": 0.014377028370276093, "loss_a0": 0.013046515598893166, "lr": 5.806394195205356e-05, "min": 17.60399289925893}
+{"step": 36000, "loss": 0.014320624059066176, "loss_a0": 0.012991366865113377, "lr": 5.4386401537696536e-05, "min": 17.850953185558318}
+{"step": 36500, "loss": 0.014120999759063125, "loss_a0": 0.012842820268124342, "lr": 5.080322020145224e-05, "min": 18.097882397969563}
+{"step": 37000, "loss": 0.01402077978476882, "loss_a0": 0.012752884481102228, "lr": 4.7317934110696685e-05, "min": 18.344811244805655}
+{"step": 37500, "loss": 0.013939599622040987, "loss_a0": 0.012712618932127953, "lr": 4.3933982822017876e-05, "min": 18.591750049591063}
+{"step": 38000, "loss": 0.013658072374761104, "loss_a0": 0.012535556258633732, "lr": 4.06547058867883e-05, "min": 18.838729647795358}
+{"step": 38500, "loss": 0.013685259582474827, "loss_a0": 0.012582792723551393, "lr": 3.7483339555431055e-05, "min": 19.085682225227355}
+{"step": 39000, "loss": 0.013486783599480986, "loss_a0": 0.012492419641464948, "lr": 3.4423013583631594e-05, "min": 19.33264534076055}
+{"step": 39500, "loss": 0.01338980194926262, "loss_a0": 0.01240349717065692, "lr": 3.1476748143646435e-05, "min": 19.579612767696382}
+{"step": 40000, "loss": 0.013357511214911938, "loss_a0": 0.012380047360435128, "lr": 2.8647450843757897e-05, "min": 19.826602776845295}
+{"step": 40500, "loss": 0.013232021970674395, "loss_a0": 0.012289065504446625, "lr": 2.593791385881574e-05, "min": 20.07355950276057}
+{"step": 41000, "loss": 0.013242158487439155, "loss_a0": 0.01226078443415463, "lr": 2.3350811174697737e-05, "min": 20.320512557029723}
+{"step": 41500, "loss": 0.013152074545621872, "loss_a0": 0.012309224791824818, "lr": 2.0888695949408468e-05, "min": 20.567468762397766}
+{"step": 42000, "loss": 0.013037609750404954, "loss_a0": 0.012171185063198208, "lr": 1.8553997993420495e-05, "min": 20.81445232232412}
+{"step": 42500, "loss": 0.013104202035814524, "loss_a0": 0.01220113730803132, "lr": 1.634902137174483e-05, "min": 21.061426226298014}
+{"step": 43000, "loss": 0.012938607905060052, "loss_a0": 0.012077414307743312, "lr": 1.4275942130097096e-05, "min": 21.308385837078095}
+{"step": 43500, "loss": 0.012821695987135171, "loss_a0": 0.01198172851651907, "lr": 1.233680614740286e-05, "min": 21.55535590648651}
+{"step": 44000, "loss": 0.012846747487783432, "loss_a0": 0.01203889424353838, "lr": 1.0533527116762296e-05, "min": 21.802342208226523}
+{"step": 44500, "loss": 0.012718159636482597, "loss_a0": 0.011934165854007006, "lr": 8.867884656866181e-06, "min": 22.049391452471415}
+{"step": 45000, "loss": 0.012747208632528782, "loss_a0": 0.011993391297757625, "lr": 7.34152255572697e-06, "min": 22.296459313233694}
+{"step": 45500, "loss": 0.01272114745527506, "loss_a0": 0.011962439300492405, "lr": 5.95594714845854e-06, "min": 22.543487668037415}
+{"step": 46000, "loss": 0.012721636781468988, "loss_a0": 0.011949379067867994, "lr": 4.712525830705338e-06, "min": 22.79051616589228}
+{"step": 46500, "loss": 0.012628022538498044, "loss_a0": 0.011843823287636042, "lr": 3.612485709187901e-06, "min": 23.037623031934103}
+{"step": 47000, "loss": 0.012636731563135982, "loss_a0": 0.011911254905164242, "lr": 2.6569123906966916e-06, "min": 23.284944494565327}
+{"step": 47500, "loss": 0.012672848634421825, "loss_a0": 0.011961222164332867, "lr": 1.8467489107293509e-06, "min": 23.53194059928258}
+{"step": 48000, "loss": 0.012639554403722286, "loss_a0": 0.01189915500395, "lr": 1.1827948028283352e-06, "min": 23.77894674142202}
+{"step": 48500, "loss": 0.012589945591986179, "loss_a0": 0.011827046487480402, "lr": 6.657053095380005e-07, "min": 24.025952235857645}
+{"step": 49000, "loss": 0.012582436118274927, "loss_a0": 0.011866784278303386, "lr": 2.959907357592661e-07, "min": 24.27294742266337}
+{"step": 49500, "loss": 0.012597678346559405, "loss_a0": 0.011862554801627994, "lr": 7.401594514025999e-08, "min": 24.51994768381119}
+{"step": 50000, "loss": 0.012627563748508692, "loss_a0": 0.011883860083296895, "lr": 0.0, "min": 24.766949665546417}
+saved ckpt/k8_s1.pt.partial  (24.8 min)
+ckpt=ckpt/k8_s1.pt k=8 mode=m=1 device=cuda
+ep  0 seed 100000: success=False final_cov=0.190 max_cov=0.551 len=300 calls=300
+ep  1 seed 100001: success=False final_cov=0.052 max_cov=0.052 len=300 calls=300
+ep  2 seed 100002: success=True final_cov=0.983 max_cov=0.983 len=70 calls=70
+ep  3 seed 100003: success=False final_cov=0.890 max_cov=0.937 len=300 calls=300
+ep  4 seed 100004: success=False final_cov=0.325 max_cov=0.325 len=300 calls=300
+ep  5 seed 100005: success=False final_cov=0.929 max_cov=0.948 len=300 calls=300
+ep  6 seed 100006: success=False final_cov=0.000 max_cov=0.144 len=300 calls=300
+ep  7 seed 100007: success=False final_cov=0.764 max_cov=0.949 len=300 calls=300
+ep  8 seed 100008: success=False final_cov=0.251 max_cov=0.251 len=300 calls=300
+ep  9 seed 100009: success=False final_cov=0.106 max_cov=0.413 len=300 calls=300
+ep 10 seed 100010: success=False final_cov=0.291 max_cov=0.291 len=300 calls=300
+ep 11 seed 100011: success=False final_cov=0.376 max_cov=0.376 len=300 calls=300
+ep 12 seed 100012: success=True final_cov=0.957 max_cov=0.957 len=147 calls=147
+ep 13 seed 100013: success=False final_cov=0.039 max_cov=0.039 len=300 calls=300
+ep 14 seed 100014: success=True final_cov=0.965 max_cov=0.965 len=100 calls=100
+ep 15 seed 100015: success=False final_cov=0.000 max_cov=0.057 len=300 calls=300
+ep 16 seed 100016: success=True final_cov=0.957 max_cov=0.957 len=151 calls=151
+ep 17 seed 100017: success=False final_cov=0.201 max_cov=0.346 len=300 calls=300
+ep 18 seed 100018: success=False final_cov=0.877 max_cov=0.944 len=300 calls=300
+ep 19 seed 100019: success=True final_cov=0.965 max_cov=0.965 len=181 calls=181
+ep 20 seed 100020: success=False final_cov=0.901 max_cov=0.901 len=300 calls=300
+ep 21 seed 100021: success=False final_cov=0.554 max_cov=0.613 len=300 calls=300
+ep 22 seed 100022: success=False final_cov=0.837 max_cov=0.937 len=300 calls=300
+ep 23 seed 100023: success=True final_cov=0.974 max_cov=0.974 len=91 calls=91
+ep 24 seed 100024: success=False final_cov=0.361 max_cov=0.467 len=300 calls=300
+ep 25 seed 100025: success=True final_cov=0.964 max_cov=0.964 len=97 calls=97
+ep 26 seed 100026: success=False final_cov=0.905 max_cov=0.905 len=300 calls=300
+ep 27 seed 100027: success=False final_cov=0.805 max_cov=0.875 len=300 calls=300
+ep 28 seed 100028: success=False final_cov=0.156 max_cov=0.229 len=300 calls=300
+ep 29 seed 100029: success=True final_cov=0.964 max_cov=0.964 len=153 calls=153
+ep 30 seed 100030: success=False final_cov=0.000 max_cov=0.000 len=300 calls=300
+ep 31 seed 100031: success=False final_cov=0.864 max_cov=0.923 len=300 calls=300
+ep 32 seed 100032: success=False final_cov=0.128 max_cov=0.387 len=300 calls=300
+ep 33 seed 100033: success=False final_cov=0.871 max_cov=0.921 len=300 calls=300
+ep 34 seed 100034: success=False final_cov=0.000 max_cov=0.000 len=300 calls=300
+ep 35 seed 100035: success=False final_cov=0.180 max_cov=0.230 len=300 calls=300
+ep 36 seed 100036: success=False final_cov=0.076 max_cov=0.082 len=300 calls=300
+ep 37 seed 100037: success=False final_cov=0.897 max_cov=0.899 len=300 calls=300
+ep 38 seed 100038: success=False final_cov=0.917 max_cov=0.932 len=300 calls=300
+ep 39 seed 100039: success=False final_cov=0.370 max_cov=0.370 len=300 calls=300
+ep 40 seed 100040: success=False final_cov=0.000 max_cov=0.000 len=300 calls=300
+ep 41 seed 100041: success=True final_cov=0.970 max_cov=0.970 len=78 calls=78
+ep 42 seed 100042: success=True final_cov=0.969 max_cov=0.969 len=125 calls=125
+ep 43 seed 100043: success=False final_cov=0.045 max_cov=0.045 len=300 calls=300
+ep 44 seed 100044: success=False final_cov=0.017 max_cov=0.352 len=300 calls=300
+ep 45 seed 100045: success=False final_cov=0.856 max_cov=0.910 len=300 calls=300
+ep 46 seed 100046: success=True final_cov=0.951 max_cov=0.951 len=246 calls=246
+ep 47 seed 100047: success=True final_cov=0.965 max_cov=0.965 len=204 calls=204
+ep 48 seed 100048: success=False final_cov=0.442 max_cov=0.442 len=300 calls=300
+ep 49 seed 100049: success=False final_cov=0.641 max_cov=0.678 len=300 calls=300
+{'ckpt': 'k8_s1.pt', 'k': 8, 'mode': 'm=1', 'train_steps': 50000, 'train_seed': 1, 'weights': 'ema', 'episodes': 50, 'seed0': 100000, 'success_rate': 0.24, 'mean_final_coverage': 0.554, 'mean_max_coverage': 0.6061, 'ms_per_call': 0.7214, 'calls_per_episode': 260.9, 'mean_ep_len': 260.9, 'device': 'NVIDIA A40'}
+ckpt=ckpt/k8_s1.pt k=8 mode=m=4 device=cuda
+ep  0 seed 100000: success=False final_cov=0.000 max_cov=0.619 len=300 calls=75
+ep  1 seed 100001: success=False final_cov=0.000 max_cov=0.064 len=300 calls=75
+ep  2 seed 100002: success=True final_cov=0.979 max_cov=0.979 len=73 calls=19
+ep  3 seed 100003: success=False final_cov=0.821 max_cov=0.920 len=300 calls=75
+ep  4 seed 100004: success=True final_cov=0.958 max_cov=0.958 len=255 calls=64
+ep  5 seed 100005: success=True final_cov=0.969 max_cov=0.969 len=106 calls=27
+ep  6 seed 100006: success=True final_cov=0.976 max_cov=0.976 len=223 calls=56
+ep  7 seed 100007: success=True final_cov=0.964 max_cov=0.964 len=150 calls=38
+ep  8 seed 100008: success=False final_cov=0.306 max_cov=0.440 len=300 calls=75
+ep  9 seed 100009: success=False final_cov=0.225 max_cov=0.502 len=300 calls=75
+ep 10 seed 100010: success=False final_cov=0.004 max_cov=0.004 len=300 calls=75
+ep 11 seed 100011: success=False final_cov=0.373 max_cov=0.376 len=300 calls=75
+ep 12 seed 100012: success=True final_cov=0.956 max_cov=0.956 len=225 calls=57
+ep 13 seed 100013: success=False final_cov=0.159 max_cov=0.666 len=300 calls=75
+ep 14 seed 100014: success=False final_cov=0.890 max_cov=0.913 len=300 calls=75
+ep 15 seed 100015: success=True final_cov=0.962 max_cov=0.962 len=148 calls=37
+ep 16 seed 100016: success=False final_cov=0.801 max_cov=0.947 len=300 calls=75
+ep 17 seed 100017: success=False final_cov=0.093 max_cov=0.346 len=300 calls=75
+ep 18 seed 100018: success=False final_cov=0.727 max_cov=0.933 len=300 calls=75
+ep 19 seed 100019: success=True final_cov=0.969 max_cov=0.969 len=170 calls=43
+ep 20 seed 100020: success=False final_cov=0.357 max_cov=0.927 len=300 calls=75
+ep 21 seed 100021: success=False final_cov=0.571 max_cov=0.672 len=300 calls=75
+ep 22 seed 100022: success=True final_cov=0.952 max_cov=0.952 len=253 calls=64
+ep 23 seed 100023: success=False final_cov=0.905 max_cov=0.905 len=300 calls=75
+ep 24 seed 100024: success=True final_cov=0.956 max_cov=0.956 len=264 calls=66
+ep 25 seed 100025: success=True final_cov=0.965 max_cov=0.965 len=101 calls=26
+ep 26 seed 100026: success=True final_cov=0.957 max_cov=0.957 len=125 calls=32
+ep 27 seed 100027: success=True final_cov=0.972 max_cov=0.972 len=97 calls=25
+ep 28 seed 100028: success=False final_cov=0.155 max_cov=0.229 len=300 calls=75
+ep 29 seed 100029: success=False final_cov=0.914 max_cov=0.933 len=300 calls=75
+ep 30 seed 100030: success=False final_cov=0.000 max_cov=0.000 len=300 calls=75
+ep 31 seed 100031: success=False final_cov=0.861 max_cov=0.861 len=300 calls=75
+ep 32 seed 100032: success=False final_cov=0.157 max_cov=0.157 len=300 calls=75
+ep 33 seed 100033: success=False final_cov=0.849 max_cov=0.852 len=300 calls=75
+ep 34 seed 100034: success=False final_cov=0.916 max_cov=0.916 len=300 calls=75
+ep 35 seed 100035: success=False final_cov=0.770 max_cov=0.933 len=300 calls=75
+ep 36 seed 100036: success=True final_cov=0.954 max_cov=0.954 len=189 calls=48
+ep 37 seed 100037: success=False final_cov=0.000 max_cov=0.000 len=300 calls=75
+ep 38 seed 100038: success=False final_cov=0.925 max_cov=0.926 len=300 calls=75
+ep 39 seed 100039: success=True final_cov=0.952 max_cov=0.952 len=165 calls=42
+ep 40 seed 100040: success=True final_cov=0.955 max_cov=0.955 len=189 calls=48
+ep 41 seed 100041: success=True final_cov=0.956 max_cov=0.956 len=164 calls=41
+ep 42 seed 100042: success=False final_cov=0.790 max_cov=0.894 len=300 calls=75
+ep 43 seed 100043: success=False final_cov=0.000 max_cov=0.686 len=300 calls=75
+ep 44 seed 100044: success=False final_cov=0.305 max_cov=0.593 len=300 calls=75
+ep 45 seed 100045: success=False final_cov=0.870 max_cov=0.936 len=300 calls=75
+ep 46 seed 100046: success=False final_cov=0.000 max_cov=0.348 len=300 calls=75
+ep 47 seed 100047: success=False final_cov=0.881 max_cov=0.921 len=300 calls=75
+ep 48 seed 100048: success=True final_cov=0.951 max_cov=0.951 len=125 calls=32
+ep 49 seed 100049: success=False final_cov=0.000 max_cov=0.666 len=300 calls=75
+{'ckpt': 'k8_s1.pt', 'k': 8, 'mode': 'm=4', 'train_steps': 50000, 'train_seed': 1, 'weights': 'ema', 'episodes': 50, 'seed0': 100000, 'success_rate': 0.36, 'mean_final_coverage': 0.6385, 'mean_max_coverage': 0.7478, 'ms_per_call': 0.7375, 'calls_per_episode': 63.3, 'mean_ep_len': 252.4, 'device': 'NVIDIA A40'}
+ckpt=ckpt/k8_s1.pt k=8 mode=m=8 device=cuda
+ep  0 seed 100000: success=False final_cov=0.000 max_cov=0.621 len=300 calls=38
+ep  1 seed 100001: success=True final_cov=0.951 max_cov=0.951 len=168 calls=21
+ep  2 seed 100002: success=False final_cov=0.730 max_cov=0.935 len=300 calls=38
+ep  3 seed 100003: success=True final_cov=0.977 max_cov=0.977 len=174 calls=22
+ep  4 seed 100004: success=False final_cov=0.000 max_cov=0.344 len=300 calls=38
+ep  5 seed 100005: success=True final_cov=0.951 max_cov=0.951 len=269 calls=34
+ep  6 seed 100006: success=False final_cov=0.000 max_cov=0.144 len=300 calls=38
+ep  7 seed 100007: success=True final_cov=0.953 max_cov=0.953 len=152 calls=19
+ep  8 seed 100008: success=False final_cov=0.897 max_cov=0.912 len=300 calls=38
+ep  9 seed 100009: success=False final_cov=0.237 max_cov=0.440 len=300 calls=38
+ep 10 seed 100010: success=True final_cov=0.972 max_cov=0.972 len=130 calls=17
+ep 11 seed 100011: success=True final_cov=0.971 max_cov=0.971 len=258 calls=33
+ep 12 seed 100012: success=False final_cov=0.724 max_cov=0.930 len=300 calls=38
+ep 13 seed 100013: success=True final_cov=0.970 max_cov=0.970 len=207 calls=26
+ep 14 seed 100014: success=True final_cov=0.970 max_cov=0.970 len=94 calls=12
+ep 15 seed 100015: success=False final_cov=0.874 max_cov=0.874 len=300 calls=38
+ep 16 seed 100016: success=False final_cov=0.000 max_cov=0.228 len=300 calls=38
+ep 17 seed 100017: success=True final_cov=0.951 max_cov=0.951 len=204 calls=26
+ep 18 seed 100018: success=True final_cov=0.957 max_cov=0.957 len=78 calls=10
+ep 19 seed 100019: success=False final_cov=0.761 max_cov=0.921 len=300 calls=38
+ep 20 seed 100020: success=False final_cov=0.817 max_cov=0.942 len=300 calls=38
+ep 21 seed 100021: success=False final_cov=0.451 max_cov=0.521 len=300 calls=38
+ep 22 seed 100022: success=False final_cov=0.731 max_cov=0.944 len=300 calls=38
+ep 23 seed 100023: success=False final_cov=0.827 max_cov=0.912 len=300 calls=38
+ep 24 seed 100024: success=True final_cov=0.956 max_cov=0.956 len=239 calls=30
+ep 25 seed 100025: success=False final_cov=0.185 max_cov=0.944 len=300 calls=38
+ep 26 seed 100026: success=True final_cov=0.957 max_cov=0.957 len=110 calls=14
+ep 27 seed 100027: success=True final_cov=0.951 max_cov=0.951 len=97 calls=13
+ep 28 seed 100028: success=False final_cov=0.000 max_cov=0.243 len=300 calls=38
+ep 29 seed 100029: success=False final_cov=0.321 max_cov=0.503 len=300 calls=38
+ep 30 seed 100030: success=True final_cov=0.956 max_cov=0.956 len=180 calls=23
+ep 31 seed 100031: success=False final_cov=0.316 max_cov=0.546 len=300 calls=38
+ep 32 seed 100032: success=False final_cov=0.000 max_cov=0.157 len=300 calls=38
+ep 33 seed 100033: success=True final_cov=0.957 max_cov=0.957 len=254 calls=32
+ep 34 seed 100034: success=False final_cov=0.000 max_cov=0.380 len=300 calls=38
+ep 35 seed 100035: success=False final_cov=0.401 max_cov=0.530 len=300 calls=38
+ep 36 seed 100036: success=False final_cov=0.000 max_cov=0.000 len=300 calls=38
+ep 37 seed 100037: success=True final_cov=0.952 max_cov=0.952 len=259 calls=33
+ep 38 seed 100038: success=False final_cov=0.575 max_cov=0.943 len=300 calls=38
+ep 39 seed 100039: success=False final_cov=0.497 max_cov=0.907 len=300 calls=38
+ep 40 seed 100040: success=True final_cov=0.970 max_cov=0.970 len=152 calls=19
+ep 41 seed 100041: success=True final_cov=0.960 max_cov=0.960 len=78 calls=10
+ep 42 seed 100042: success=True final_cov=0.967 max_cov=0.967 len=141 calls=18
+ep 43 seed 100043: success=True final_cov=0.966 max_cov=0.966 len=245 calls=31
+ep 44 seed 100044: success=False final_cov=0.771 max_cov=0.896 len=300 calls=38
+ep 45 seed 100045: success=False final_cov=0.691 max_cov=0.885 len=300 calls=38
+ep 46 seed 100046: success=False final_cov=0.000 max_cov=0.000 len=300 calls=38
+ep 47 seed 100047: success=False final_cov=0.413 max_cov=0.901 len=300 calls=38
+ep 48 seed 100048: success=True final_cov=0.958 max_cov=0.958 len=144 calls=18
+ep 49 seed 100049: success=False final_cov=0.000 max_cov=0.668 len=300 calls=38
+{'ckpt': 'k8_s1.pt', 'k': 8, 'mode': 'm=8', 'train_steps': 50000, 'train_seed': 1, 'weights': 'ema', 'episodes': 50, 'seed0': 100000, 'success_rate': 0.42, 'mean_final_coverage': 0.6279, 'mean_max_coverage': 0.7669, 'ms_per_call': 0.7306, 'calls_per_episode': 31.3, 'mean_ep_len': 246.7, 'device': 'NVIDIA A40'}
+ckpt=ckpt/k8_s1.pt k=8 mode=ensemble device=cuda
+ep  0 seed 100000: success=False final_cov=0.757 max_cov=0.910 len=300 calls=300
+ep  1 seed 100001: success=True final_cov=0.959 max_cov=0.959 len=202 calls=202
+ep  2 seed 100002: success=True final_cov=0.971 max_cov=0.971 len=70 calls=70
+ep  3 seed 100003: success=False final_cov=0.766 max_cov=0.942 len=300 calls=300
+ep  4 seed 100004: success=False final_cov=0.325 max_cov=0.325 len=300 calls=300
+ep  5 seed 100005: success=True final_cov=0.956 max_cov=0.956 len=177 calls=177
+ep  6 seed 100006: success=False final_cov=0.060 max_cov=0.190 len=300 calls=300
+ep  7 seed 100007: success=True final_cov=0.977 max_cov=0.977 len=139 calls=139
+ep  8 seed 100008: success=False final_cov=0.474 max_cov=0.475 len=300 calls=300
+ep  9 seed 100009: success=False final_cov=0.140 max_cov=0.559 len=300 calls=300
+ep 10 seed 100010: success=True final_cov=0.955 max_cov=0.955 len=136 calls=136
+ep 11 seed 100011: success=False final_cov=0.374 max_cov=0.376 len=300 calls=300
+ep 12 seed 100012: success=False final_cov=0.795 max_cov=0.941 len=300 calls=300
+ep 13 seed 100013: success=False final_cov=0.920 max_cov=0.921 len=300 calls=300
+ep 14 seed 100014: success=False final_cov=0.426 max_cov=0.945 len=300 calls=300
+ep 15 seed 100015: success=True final_cov=0.954 max_cov=0.954 len=205 calls=205
+ep 16 seed 100016: success=True final_cov=0.966 max_cov=0.966 len=231 calls=231
+ep 17 seed 100017: success=False final_cov=0.000 max_cov=0.346 len=300 calls=300
+ep 18 seed 100018: success=True final_cov=0.952 max_cov=0.952 len=74 calls=74
+ep 19 seed 100019: success=True final_cov=0.976 max_cov=0.976 len=154 calls=154
+ep 20 seed 100020: success=True final_cov=0.962 max_cov=0.962 len=206 calls=206
+ep 21 seed 100021: success=False final_cov=0.644 max_cov=0.644 len=300 calls=300
+ep 22 seed 100022: success=True final_cov=0.960 max_cov=0.960 len=104 calls=104
+ep 23 seed 100023: success=True final_cov=0.953 max_cov=0.953 len=139 calls=139
+ep 24 seed 100024: success=True final_cov=0.965 max_cov=0.965 len=224 calls=224
+ep 25 seed 100025: success=False final_cov=0.890 max_cov=0.945 len=300 calls=300
+ep 26 seed 100026: success=True final_cov=0.950 max_cov=0.950 len=113 calls=113
+ep 27 seed 100027: success=True final_cov=0.969 max_cov=0.969 len=98 calls=98
+ep 28 seed 100028: success=False final_cov=0.174 max_cov=0.229 len=300 calls=300
+ep 29 seed 100029: success=True final_cov=0.955 max_cov=0.955 len=259 calls=259
+ep 30 seed 100030: success=False final_cov=0.877 max_cov=0.905 len=300 calls=300
+ep 31 seed 100031: success=False final_cov=0.434 max_cov=0.434 len=300 calls=300
+ep 32 seed 100032: success=False final_cov=0.001 max_cov=0.157 len=300 calls=300
+ep 33 seed 100033: success=False final_cov=0.344 max_cov=0.493 len=300 calls=300
+ep 34 seed 100034: success=False final_cov=0.750 max_cov=0.950 len=300 calls=300
+ep 35 seed 100035: success=False final_cov=0.106 max_cov=0.183 len=300 calls=300
+ep 36 seed 100036: success=False final_cov=0.000 max_cov=0.000 len=300 calls=300
+ep 37 seed 100037: success=False final_cov=0.000 max_cov=0.000 len=300 calls=300
+ep 38 seed 100038: success=False final_cov=0.725 max_cov=0.938 len=300 calls=300
+ep 39 seed 100039: success=True final_cov=0.964 max_cov=0.964 len=139 calls=139
+ep 40 seed 100040: success=False final_cov=0.000 max_cov=0.000 len=300 calls=300
+ep 41 seed 100041: success=True final_cov=0.965 max_cov=0.965 len=73 calls=73
+ep 42 seed 100042: success=True final_cov=0.953 max_cov=0.953 len=244 calls=244
+ep 43 seed 100043: success=True final_cov=0.952 max_cov=0.952 len=275 calls=275
+ep 44 seed 100044: success=False final_cov=0.620 max_cov=0.945 len=300 calls=300
+ep 45 seed 100045: success=False final_cov=0.000 max_cov=0.535 len=300 calls=300
+ep 46 seed 100046: success=False final_cov=0.061 max_cov=0.295 len=300 calls=300
+ep 47 seed 100047: success=True final_cov=0.965 max_cov=0.965 len=284 calls=284
+ep 48 seed 100048: success=False final_cov=0.854 max_cov=0.924 len=300 calls=300
+ep 49 seed 100049: success=True final_cov=0.950 max_cov=0.950 len=275 calls=275
+{'ckpt': 'k8_s1.pt', 'k': 8, 'mode': 'ensemble', 'train_steps': 50000, 'train_seed': 1, 'weights': 'ema', 'episodes': 50, 'seed0': 100000, 'success_rate': 0.44, 'mean_final_coverage': 0.6529, 'mean_max_coverage': 0.7327, 'ms_per_call': 0.7037, 'calls_per_episode': 244.4, 'mean_ep_len': 244.4, 'device': 'NVIDIA A40'}
+done at Mon Dec  7 15:26:19 EST 2026

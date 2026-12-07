@@ -1,0 +1,29 @@
+#!/bin/bash -l
+# Usage: qsub -v K=1 run.qsub          (K = chunk length; optional STEPS, SEED)
+# Trains one policy, then evaluates it in every execution mode valid for that k.
+#$ -P rlvn
+#$ -N pusht_bc
+#$ -l gpus=1
+#$ -l gpu_c=7.0
+# our torch builds (2.4.1+cu121, 2.6+cu124) have no kernels for Blackwell (sm_120): keep off RTX PRO 6000 nodes
+#$ -l gpu_type=!RTXP6000
+#$ -pe omp 4
+#$ -l h_rt=02:00:00
+#$ -j y
+#$ -o /projectnb/rlvn/students/alexiosk/final_proj/logs/$JOB_NAME_$JOB_ID.log
+
+set -e
+cd /projectnb/rlvn/students/alexiosk/final_proj
+source env.sh
+K=${K:-1}; STEPS=${STEPS:-50000}; SEED=${SEED:-0}
+CK=ckpt/k${K}_s${SEED}.pt
+echo "job $JOB_ID on $(hostname) at $(date)  K=$K STEPS=$STEPS SEED=$SEED"
+nvidia-smi --query-gpu=name,memory.total --format=csv
+
+python train.py --k $K --steps $STEPS --seed $SEED --out $CK
+
+# execution modes: m in {1, k/2, k} (deduped) plus temporal ensembling when k > 1
+MS=$(printf "%s\n" 1 $((K/2>0 ? K/2 : 1)) $K | sort -nu)
+for M in $MS; do python eval.py --ckpt $CK --m $M; done
+if [ "$K" -gt 1 ]; then python eval.py --ckpt $CK --ensemble; fi
+echo "done at $(date)"

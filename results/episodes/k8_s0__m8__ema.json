@@ -1,0 +1,419 @@
+{
+ "ckpt": "k8_s0.pt",
+ "k": 8,
+ "mode": "m=8",
+ "train_steps": 50000,
+ "train_seed": 0,
+ "weights": "ema",
+ "episodes": 50,
+ "seed0": 100000,
+ "success_rate": 0.4,
+ "mean_final_coverage": 0.7134,
+ "mean_max_coverage": 0.8086,
+ "ms_per_call": 1.0966,
+ "calls_per_episode": 31.1,
+ "mean_ep_len": 244.9,
+ "device": "Tesla V100-SXM2-16GB",
+ "per_episode": [
+  {
+   "seed": 100000,
+   "success": false,
+   "final_cov": 0.055,
+   "max_cov": 0.551,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100001,
+   "success": false,
+   "final_cov": 0.0,
+   "max_cov": 0.065,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100002,
+   "success": true,
+   "final_cov": 0.95,
+   "max_cov": 0.95,
+   "len": 133,
+   "calls": 17
+  },
+  {
+   "seed": 100003,
+   "success": false,
+   "final_cov": 0.428,
+   "max_cov": 0.945,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100004,
+   "success": false,
+   "final_cov": 0.0,
+   "max_cov": 0.341,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100005,
+   "success": true,
+   "final_cov": 0.956,
+   "max_cov": 0.956,
+   "len": 157,
+   "calls": 20
+  },
+  {
+   "seed": 100006,
+   "success": true,
+   "final_cov": 0.968,
+   "max_cov": 0.968,
+   "len": 138,
+   "calls": 18
+  },
+  {
+   "seed": 100007,
+   "success": false,
+   "final_cov": 0.416,
+   "max_cov": 0.416,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100008,
+   "success": false,
+   "final_cov": 0.879,
+   "max_cov": 0.879,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100009,
+   "success": true,
+   "final_cov": 0.963,
+   "max_cov": 0.963,
+   "len": 215,
+   "calls": 27
+  },
+  {
+   "seed": 100010,
+   "success": false,
+   "final_cov": 0.879,
+   "max_cov": 0.879,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100011,
+   "success": false,
+   "final_cov": 0.818,
+   "max_cov": 0.932,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100012,
+   "success": false,
+   "final_cov": 0.622,
+   "max_cov": 0.743,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100013,
+   "success": true,
+   "final_cov": 0.964,
+   "max_cov": 0.964,
+   "len": 272,
+   "calls": 34
+  },
+  {
+   "seed": 100014,
+   "success": false,
+   "final_cov": 0.848,
+   "max_cov": 0.848,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100015,
+   "success": false,
+   "final_cov": 0.834,
+   "max_cov": 0.834,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100016,
+   "success": false,
+   "final_cov": 0.863,
+   "max_cov": 0.929,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100017,
+   "success": false,
+   "final_cov": 0.379,
+   "max_cov": 0.915,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100018,
+   "success": true,
+   "final_cov": 0.952,
+   "max_cov": 0.952,
+   "len": 79,
+   "calls": 10
+  },
+  {
+   "seed": 100019,
+   "success": true,
+   "final_cov": 0.954,
+   "max_cov": 0.954,
+   "len": 105,
+   "calls": 14
+  },
+  {
+   "seed": 100020,
+   "success": false,
+   "final_cov": 0.821,
+   "max_cov": 0.931,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100021,
+   "success": true,
+   "final_cov": 0.953,
+   "max_cov": 0.953,
+   "len": 229,
+   "calls": 29
+  },
+  {
+   "seed": 100022,
+   "success": true,
+   "final_cov": 0.952,
+   "max_cov": 0.952,
+   "len": 137,
+   "calls": 18
+  },
+  {
+   "seed": 100023,
+   "success": true,
+   "final_cov": 0.954,
+   "max_cov": 0.954,
+   "len": 160,
+   "calls": 20
+  },
+  {
+   "seed": 100024,
+   "success": false,
+   "final_cov": 0.805,
+   "max_cov": 0.921,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100025,
+   "success": false,
+   "final_cov": 0.756,
+   "max_cov": 0.924,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100026,
+   "success": true,
+   "final_cov": 0.974,
+   "max_cov": 0.974,
+   "len": 117,
+   "calls": 15
+  },
+  {
+   "seed": 100027,
+   "success": true,
+   "final_cov": 0.973,
+   "max_cov": 0.973,
+   "len": 131,
+   "calls": 17
+  },
+  {
+   "seed": 100028,
+   "success": true,
+   "final_cov": 0.952,
+   "max_cov": 0.952,
+   "len": 139,
+   "calls": 18
+  },
+  {
+   "seed": 100029,
+   "success": true,
+   "final_cov": 0.98,
+   "max_cov": 0.98,
+   "len": 225,
+   "calls": 29
+  },
+  {
+   "seed": 100030,
+   "success": false,
+   "final_cov": 0.0,
+   "max_cov": 0.0,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100031,
+   "success": false,
+   "final_cov": 0.068,
+   "max_cov": 0.238,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100032,
+   "success": true,
+   "final_cov": 0.965,
+   "max_cov": 0.965,
+   "len": 258,
+   "calls": 33
+  },
+  {
+   "seed": 100033,
+   "success": false,
+   "final_cov": 0.903,
+   "max_cov": 0.908,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100034,
+   "success": false,
+   "final_cov": 0.787,
+   "max_cov": 0.787,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100035,
+   "success": false,
+   "final_cov": 0.721,
+   "max_cov": 0.93,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100036,
+   "success": false,
+   "final_cov": 0.0,
+   "max_cov": 0.0,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100037,
+   "success": true,
+   "final_cov": 0.976,
+   "max_cov": 0.976,
+   "len": 271,
+   "calls": 34
+  },
+  {
+   "seed": 100038,
+   "success": false,
+   "final_cov": 0.611,
+   "max_cov": 0.945,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100039,
+   "success": false,
+   "final_cov": 0.36,
+   "max_cov": 0.946,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100040,
+   "success": false,
+   "final_cov": 0.806,
+   "max_cov": 0.947,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100041,
+   "success": true,
+   "final_cov": 0.96,
+   "max_cov": 0.96,
+   "len": 99,
+   "calls": 13
+  },
+  {
+   "seed": 100042,
+   "success": true,
+   "final_cov": 0.959,
+   "max_cov": 0.959,
+   "len": 138,
+   "calls": 18
+  },
+  {
+   "seed": 100043,
+   "success": false,
+   "final_cov": 0.666,
+   "max_cov": 0.68,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100044,
+   "success": false,
+   "final_cov": 0.852,
+   "max_cov": 0.927,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100045,
+   "success": false,
+   "final_cov": 0.871,
+   "max_cov": 0.915,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100046,
+   "success": false,
+   "final_cov": 0.0,
+   "max_cov": 0.0,
+   "len": 300,
+   "calls": 38
+  },
+  {
+   "seed": 100047,
+   "success": true,
+   "final_cov": 0.97,
+   "max_cov": 0.97,
+   "len": 137,
+   "calls": 18
+  },
+  {
+   "seed": 100048,
+   "success": true,
+   "final_cov": 0.951,
+   "max_cov": 0.951,
+   "len": 103,
+   "calls": 13
+  },
+  {
+   "seed": 100049,
+   "success": false,
+   "final_cov": 0.396,
+   "max_cov": 0.925,
+   "len": 300,
+   "calls": 38
+  }
+ ]
+}

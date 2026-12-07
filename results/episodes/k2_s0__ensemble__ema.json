@@ -1,0 +1,419 @@
+{
+ "ckpt": "k2_s0.pt",
+ "k": 2,
+ "mode": "ensemble",
+ "train_steps": 50000,
+ "train_seed": 0,
+ "weights": "ema",
+ "episodes": 50,
+ "seed0": 100000,
+ "success_rate": 0.32,
+ "mean_final_coverage": 0.6042,
+ "mean_max_coverage": 0.6284,
+ "ms_per_call": 0.4541,
+ "calls_per_episode": 263.2,
+ "mean_ep_len": 263.2,
+ "device": "NVIDIA L40S",
+ "per_episode": [
+  {
+   "seed": 100000,
+   "success": false,
+   "final_cov": 0.5508347466546216,
+   "max_cov": 0.5508347466546216,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100001,
+   "success": true,
+   "final_cov": 0.9595666028533408,
+   "max_cov": 0.9595666028533408,
+   "len": 281,
+   "calls": 281
+  },
+  {
+   "seed": 100002,
+   "success": false,
+   "final_cov": 0.9168274712236166,
+   "max_cov": 0.9168274712236166,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100003,
+   "success": true,
+   "final_cov": 0.9736702148662746,
+   "max_cov": 0.9736702148662746,
+   "len": 118,
+   "calls": 118
+  },
+  {
+   "seed": 100004,
+   "success": false,
+   "final_cov": 0.01043954354356309,
+   "max_cov": 0.34223852281432005,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100005,
+   "success": false,
+   "final_cov": 0.9384649567732893,
+   "max_cov": 0.9384649567732893,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100006,
+   "success": false,
+   "final_cov": 0.932118723549514,
+   "max_cov": 0.932118723549514,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100007,
+   "success": false,
+   "final_cov": 0.0,
+   "max_cov": 0.0,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100008,
+   "success": false,
+   "final_cov": 0.5148111211858462,
+   "max_cov": 0.5465102581517376,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100009,
+   "success": true,
+   "final_cov": 0.9577534810553227,
+   "max_cov": 0.9577534810553227,
+   "len": 272,
+   "calls": 272
+  },
+  {
+   "seed": 100010,
+   "success": false,
+   "final_cov": 0.0036883716252380165,
+   "max_cov": 0.0036883716252380165,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100011,
+   "success": false,
+   "final_cov": 0.37571208514930127,
+   "max_cov": 0.37571208514930127,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100012,
+   "success": false,
+   "final_cov": 0.8875444085870969,
+   "max_cov": 0.9049858557771455,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100013,
+   "success": false,
+   "final_cov": 0.03948734927862123,
+   "max_cov": 0.03948734927862123,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100014,
+   "success": false,
+   "final_cov": 0.2809611519712246,
+   "max_cov": 0.2809611519712246,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100015,
+   "success": false,
+   "final_cov": 0.9222583254540062,
+   "max_cov": 0.9222583254540062,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100016,
+   "success": true,
+   "final_cov": 0.9522301520343073,
+   "max_cov": 0.9522301520343073,
+   "len": 128,
+   "calls": 128
+  },
+  {
+   "seed": 100017,
+   "success": false,
+   "final_cov": 0.0,
+   "max_cov": 0.3451551131003725,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100018,
+   "success": false,
+   "final_cov": 0.02397209760784533,
+   "max_cov": 0.02397209760784533,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100019,
+   "success": false,
+   "final_cov": 0.0,
+   "max_cov": 0.0,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100020,
+   "success": false,
+   "final_cov": 0.8586424916168642,
+   "max_cov": 0.8890337917146145,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100021,
+   "success": false,
+   "final_cov": 0.6720765823513994,
+   "max_cov": 0.6846185777497774,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100022,
+   "success": false,
+   "final_cov": 0.758274230915109,
+   "max_cov": 0.7683458643404615,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100023,
+   "success": true,
+   "final_cov": 0.956884048044752,
+   "max_cov": 0.956884048044752,
+   "len": 97,
+   "calls": 97
+  },
+  {
+   "seed": 100024,
+   "success": false,
+   "final_cov": 0.5618397886213208,
+   "max_cov": 0.6486320360241493,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100025,
+   "success": false,
+   "final_cov": 0.5976304803682404,
+   "max_cov": 0.6059492699522786,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100026,
+   "success": true,
+   "final_cov": 0.9836082692706226,
+   "max_cov": 0.9836082692706226,
+   "len": 185,
+   "calls": 185
+  },
+  {
+   "seed": 100027,
+   "success": false,
+   "final_cov": 0.0,
+   "max_cov": 0.0,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100028,
+   "success": false,
+   "final_cov": 0.8731093671361542,
+   "max_cov": 0.8731093671361542,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100029,
+   "success": true,
+   "final_cov": 0.966825712765566,
+   "max_cov": 0.966825712765566,
+   "len": 187,
+   "calls": 187
+  },
+  {
+   "seed": 100030,
+   "success": false,
+   "final_cov": 0.3902424453410197,
+   "max_cov": 0.4057499880217532,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100031,
+   "success": true,
+   "final_cov": 0.968005420093805,
+   "max_cov": 0.968005420093805,
+   "len": 130,
+   "calls": 130
+  },
+  {
+   "seed": 100032,
+   "success": false,
+   "final_cov": 0.16454540298635997,
+   "max_cov": 0.19617014229066537,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100033,
+   "success": false,
+   "final_cov": 0.41139107543564263,
+   "max_cov": 0.6302581664248078,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100034,
+   "success": false,
+   "final_cov": 0.7870770614754333,
+   "max_cov": 0.7982299675913208,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100035,
+   "success": false,
+   "final_cov": 0.022793714533103446,
+   "max_cov": 0.022793714533103446,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100036,
+   "success": true,
+   "final_cov": 0.9510582658120508,
+   "max_cov": 0.9510582658120508,
+   "len": 275,
+   "calls": 275
+  },
+  {
+   "seed": 100037,
+   "success": false,
+   "final_cov": 0.0,
+   "max_cov": 0.0,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100038,
+   "success": true,
+   "final_cov": 0.9684864562855576,
+   "max_cov": 0.9684864562855576,
+   "len": 113,
+   "calls": 113
+  },
+  {
+   "seed": 100039,
+   "success": true,
+   "final_cov": 0.9505896473184966,
+   "max_cov": 0.9505896473184966,
+   "len": 238,
+   "calls": 238
+  },
+  {
+   "seed": 100040,
+   "success": true,
+   "final_cov": 0.9512984311602116,
+   "max_cov": 0.9512984311602116,
+   "len": 108,
+   "calls": 108
+  },
+  {
+   "seed": 100041,
+   "success": false,
+   "final_cov": 0.9426671091421848,
+   "max_cov": 0.9426671091421848,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100042,
+   "success": true,
+   "final_cov": 0.9622026571553723,
+   "max_cov": 0.9622026571553723,
+   "len": 227,
+   "calls": 227
+  },
+  {
+   "seed": 100043,
+   "success": false,
+   "final_cov": 0.044843292282240835,
+   "max_cov": 0.044843292282240835,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100044,
+   "success": false,
+   "final_cov": 0.8876323653559165,
+   "max_cov": 0.8876323653559165,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100045,
+   "success": false,
+   "final_cov": 0.47395182756218746,
+   "max_cov": 0.5361990891736427,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100046,
+   "success": false,
+   "final_cov": 0.0,
+   "max_cov": 0.0,
+   "len": 300,
+   "calls": 300
+  },
+  {
+   "seed": 100047,
+   "success": true,
+   "final_cov": 0.9529958775187961,
+   "max_cov": 0.9529958775187961,
+   "len": 152,
+   "calls": 152
+  },
+  {
+   "seed": 100048,
+   "success": true,
+   "final_cov": 0.9588941807979038,
+   "max_cov": 0.9588941807979038,
+   "len": 149,
+   "calls": 149
+  },
+  {
+   "seed": 100049,
+   "success": true,
+   "final_cov": 0.9502981623068024,
+   "max_cov": 0.9502981623068024,
+   "len": 299,
+   "calls": 299
+  }
+ ]
+}

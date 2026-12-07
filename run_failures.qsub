@@ -1,0 +1,18 @@
+#!/bin/bash -l
+# Step 5: videos + rough categories for 5 failed episodes each of k=1, k=8 (m=8) and the largest k (m=k).
+# CPU only (no GPU). Submit AFTER the step-2 array has produced ckpt/k32_s0.pt and its m=32 eval:
+#   qsub run_failures.qsub                 (or: qsub -v LARGEST_K=16 run_failures.qsub)
+#$ -P rlvn
+#$ -N pusht_fail
+#$ -pe omp 4
+#$ -l h_rt=01:00:00
+#$ -j y
+#$ -o /projectnb/rlvn/students/alexiosk/final_proj/logs/$JOB_NAME.$JOB_ID.log
+
+set -e
+cd /projectnb/rlvn/students/alexiosk/final_proj
+source env.sh
+K=${LARGEST_K:-32}
+echo "job $JOB_ID on $(hostname) at $(date), largest k=$K"
+python failures.py --config k1_s0:1 --config k8_s0:8 --config k${K}_s0:${K} --n 5 --out failures
+echo "done at $(date)"

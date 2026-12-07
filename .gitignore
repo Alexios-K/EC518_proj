@@ -1,0 +1,10 @@
+# environments, caches, data and weights stay on project space, not in git
+.env/
+.env_lerobot/
+.cache/
+data/
+ckpt/
+*.pt
+*.partial
+__pycache__/
+*.pyc

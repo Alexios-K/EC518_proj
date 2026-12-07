@@ -1,0 +1,13 @@
+# K SEED MODES
+2 0 k,1,ens
+2 1 k,1,ens
+2 2 k,1,ens
+4 0 k,1,ens
+4 1 k,1,ens
+4 2 k,1,ens
+16 0 k,1,ens
+16 1 k,1,ens
+16 2 k,1,ens
+32 0 k,1,ens
+32 1 k,1,ens
+32 2 k,1,ens

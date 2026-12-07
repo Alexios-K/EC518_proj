@@ -1,0 +1,52 @@
+{
+ "n_seed_pairs": 3,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "success": {
+  "per_seed_diff": [
+   0.1,
+   0.14,
+   -0.1
+  ],
+  "mean_diff": 0.0467,
+  "se": 0.0742,
+  "n_positive": 2,
+  "ci95_t": [
+   -0.2728,
+   0.3661
+  ],
+  "t_stat": 0.629,
+  "ci95_hier_bootstrap": [
+   -0.1067,
+   0.18
+  ]
+ },
+ "final_cov": {
+  "per_seed_diff": [
+   0.0362,
+   0.0065,
+   -0.0263
+  ],
+  "mean_diff": 0.0055,
+  "se": 0.0181,
+  "n_positive": 2,
+  "ci95_t": [
+   -0.0722,
+   0.0832
+  ],
+  "t_stat": 0.303,
+  "ci95_hier_bootstrap": [
+   -0.0748,
+   0.0806
+  ]
+ },
+ "mcnemar_success": {
+  "k8m1_only": 24,
+  "k1_only": 17,
+  "p_two_sided_exact": 0.3489,
+  "note": "pools episodes across seeds; ignores seed-to-seed variance"
+ }
+}

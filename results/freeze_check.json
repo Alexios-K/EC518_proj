@@ -1,0 +1,22 @@
+{
+ "k1_s0:1": {
+  "failed": 44,
+  "frozen_last100": 10,
+  "frac": 0.227
+ },
+ "k8_s0:1": {
+  "failed": 39,
+  "frozen_last100": 21,
+  "frac": 0.538
+ },
+ "k8_s0:8": {
+  "failed": 30,
+  "frozen_last100": 0,
+  "frac": 0.0
+ },
+ "k32_s0:32": {
+  "failed": 49,
+  "frozen_last100": 0,
+  "frac": 0.0
+ }
+}

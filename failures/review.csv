@@ -1,0 +1,16 @@
+config,seed,heuristic,manual,note
+k1_s0_m1,100000,stuck,stuck,agent parks beside the block and freezes; never touches it
+k1_s0_m1,100001,stuck,stuck,pushes block toward bottom-left wall in first 60 steps then freezes
+k1_s0_m1,100002,overshoot,overshoot,reaches 0.92 coverage then pushes past the goal and freezes
+k1_s0_m1,100003,stuck,stuck,freezes in contact with the block near (but not on) the goal
+k1_s0_m1,100004,stuck,stuck,moves to an empty spot and freezes; never touches the block
+k8_s0_m8,100000,other,other,keeps pushing; rotates the block around and past the goal (wandering)
+k8_s0_m8,100001,wrong_side,wrong_side,pushes block into the bottom-left corner (partly out of view)
+k8_s0_m8,100003,overshoot,overshoot,reaches 0.95 coverage then knocks it off and re-pushes
+k8_s0_m8,100004,wrong_side,wrong_side,pushes block away from the goal into the left wall
+k8_s0_m8,100007,other,other,slow: right position but orientation unfinished at timeout (0.42)
+k32_s0_m32,100000,other,wrong_side,drives the block up-right away from the goal (heuristic missed it: error grew by 0.43 < 0.5)
+k32_s0_m32,100001,other,other,slow: recovers from the wall and reaches 0.65 at timeout
+k32_s0_m32,100004,wrong_side,wrong_side,pushes block to the top-left corner
+k32_s0_m32,100005,wrong_side,wrong_side,pushes block to the top-left wall
+k32_s0_m32,100006,other,other,erratic: block pushed around the arena and ends below the goal

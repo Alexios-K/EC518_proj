@@ -1,0 +1,16 @@
+config,k,m,seed,category,video,strip,max_cov,final_cov,block_move_last100_px,block_turn_last100_rad,contact_frac,net_err_change_in_contact,final_pos_err_px,final_ang_err_rad,pose_err_start,pose_err_end
+k1_s0_m1,1,1,100000,stuck,failures/k1_s0_m1/seed100000.mp4,failures/k1_s0_m1/seed100000_strip.png,0.551,0.551,0.0,0.0,0.0,0.0,82.4,2.341,3.165,3.165
+k1_s0_m1,1,1,100001,stuck,failures/k1_s0_m1/seed100001.mp4,failures/k1_s0_m1/seed100001_strip.png,0.064,0.0,0.0,0.0,1.0,-1.741,207.2,0.867,4.68,2.939
+k1_s0_m1,1,1,100002,overshoot,failures/k1_s0_m1/seed100002.mp4,failures/k1_s0_m1/seed100002_strip.png,0.915,0.538,0.0,0.0,0.31,-0.683,23.0,0.054,0.967,0.284
+k1_s0_m1,1,1,100003,stuck,failures/k1_s0_m1/seed100003.mp4,failures/k1_s0_m1/seed100003_strip.png,0.364,0.159,0.0,0.0,0.273,-0.452,86.2,0.038,1.352,0.901
+k1_s0_m1,1,1,100004,stuck,failures/k1_s0_m1/seed100004.mp4,failures/k1_s0_m1/seed100004_strip.png,0.325,0.325,0.0,0.0,0.0,0.0,143.7,2.888,4.325,4.325
+k8_s0_m8,8,8,100000,other,failures/k8_s0_m8/seed100000.mp4,failures/k8_s0_m8/seed100000_strip.png,0.551,0.055,43.4,0.165,0.467,-1.732,51.1,0.922,3.165,1.433
+k8_s0_m8,8,8,100001,wrong_side,failures/k8_s0_m8/seed100001.mp4,failures/k8_s0_m8/seed100001_strip.png,0.065,0.0,2.0,0.002,0.987,1.301,365.1,2.356,4.706,6.007
+k8_s0_m8,8,8,100003,overshoot,failures/k8_s0_m8/seed100003.mp4,failures/k8_s0_m8/seed100003_strip.png,0.945,0.428,13.9,0.267,0.28,-0.938,8.0,0.339,1.352,0.42
+k8_s0_m8,8,8,100004,wrong_side,failures/k8_s0_m8/seed100004.mp4,failures/k8_s0_m8/seed100004_strip.png,0.341,0.0,13.8,0.029,0.64,0.878,261.1,2.59,4.325,5.202
+k8_s0_m8,8,8,100007,other,failures/k8_s0_m8/seed100007.mp4,failures/k8_s0_m8/seed100007_strip.png,0.416,0.416,42.1,1.258,0.643,-4.564,30.3,0.018,4.886,0.322
+k32_s0_m32,32,32,100000,other,failures/k32_s0_m32/seed100000.mp4,failures/k32_s0_m32/seed100000_strip.png,0.567,0.0,61.4,0.215,0.723,0.426,253.2,1.059,3.165,3.591
+k32_s0_m32,32,32,100001,other,failures/k32_s0_m32/seed100001.mp4,failures/k32_s0_m32/seed100001_strip.png,0.647,0.647,83.8,1.018,0.653,-4.464,7.7,0.133,4.674,0.21
+k32_s0_m32,32,32,100004,wrong_side,failures/k32_s0_m32/seed100004.mp4,failures/k32_s0_m32/seed100004_strip.png,0.34,0.0,49.0,0.18,0.917,0.976,294.5,2.356,4.325,5.301
+k32_s0_m32,32,32,100005,wrong_side,failures/k32_s0_m32/seed100005.mp4,failures/k32_s0_m32/seed100005_strip.png,0.211,0.0,16.3,0.181,0.85,0.828,265.3,2.61,4.435,5.263
+k32_s0_m32,32,32,100006,other,failures/k32_s0_m32/seed100006.mp4,failures/k32_s0_m32/seed100006_strip.png,0.144,0.0,186.2,0.284,0.793,-0.47,191.6,2.038,4.427,3.954

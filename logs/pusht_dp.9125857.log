@@ -1,0 +1,61 @@
+job 9125857 on scc-210 at Sun Dec  6 15:55:37 EST 2026
+NVIDIA A100 80GB PCIe, 610.57.04
+NVIDIA A100 80GB PCIe, 610.57.04
+NVIDIA A100 80GB PCIe, 610.57.04
+NVIDIA A100 80GB PCIe, 610.57.04
+2.6.0+cu124 NVIDIA A100 80GB PCIe
+lerobot/diffusion_pusht: n_obs_steps=2 horizon=16 n_action_steps=8 inference_steps=100 device=cuda
+/projectnb/rlvn/students/alexiosk/final_proj/.env_lerobot/lib/python3.10/site-packages/pygame/pkgdata.py:25: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_stream, resource_exists
+ep  0 seed 100000: success=False final_cov=0.491 max_cov=0.677 len=300 calls=38
+ep  1 seed 100001: success=True final_cov=0.953 max_cov=0.953 len=149 calls=19
+ep  2 seed 100002: success=True final_cov=0.952 max_cov=0.952 len=97 calls=13
+ep  3 seed 100003: success=False final_cov=0.918 max_cov=0.918 len=300 calls=38
+ep  4 seed 100004: success=False final_cov=0.729 max_cov=0.936 len=300 calls=38
+ep  5 seed 100005: success=True final_cov=0.961 max_cov=0.961 len=197 calls=25
+ep  6 seed 100006: success=True final_cov=0.961 max_cov=0.961 len=145 calls=19
+ep  7 seed 100007: success=True final_cov=0.954 max_cov=0.954 len=169 calls=22
+ep  8 seed 100008: success=False final_cov=0.105 max_cov=0.240 len=300 calls=38
+ep  9 seed 100009: success=True final_cov=0.953 max_cov=0.953 len=227 calls=29
+ep 10 seed 100010: success=True final_cov=0.961 max_cov=0.961 len=151 calls=19
+ep 11 seed 100011: success=False final_cov=0.261 max_cov=0.523 len=300 calls=38
+ep 12 seed 100012: success=True final_cov=0.966 max_cov=0.966 len=121 calls=16
+ep 13 seed 100013: success=True final_cov=0.957 max_cov=0.957 len=200 calls=25
+ep 14 seed 100014: success=True final_cov=0.952 max_cov=0.952 len=174 calls=22
+ep 15 seed 100015: success=True final_cov=0.957 max_cov=0.957 len=168 calls=21
+ep 16 seed 100016: success=True final_cov=0.952 max_cov=0.952 len=129 calls=17
+ep 17 seed 100017: success=True final_cov=0.958 max_cov=0.958 len=138 calls=18
+ep 18 seed 100018: success=True final_cov=0.960 max_cov=0.960 len=197 calls=25
+ep 19 seed 100019: success=True final_cov=0.963 max_cov=0.963 len=158 calls=20
+ep 20 seed 100020: success=True final_cov=0.969 max_cov=0.969 len=231 calls=29
+ep 21 seed 100021: success=True final_cov=0.954 max_cov=0.954 len=223 calls=28
+ep 22 seed 100022: success=False final_cov=0.587 max_cov=0.587 len=300 calls=38
+ep 23 seed 100023: success=False final_cov=0.948 max_cov=0.948 len=300 calls=38
+ep 24 seed 100024: success=False final_cov=0.943 max_cov=0.943 len=300 calls=38
+ep 25 seed 100025: success=False final_cov=0.437 max_cov=0.488 len=300 calls=38
+ep 26 seed 100026: success=True final_cov=0.957 max_cov=0.957 len=112 calls=14
+ep 27 seed 100027: success=True final_cov=0.957 max_cov=0.957 len=186 calls=24
+ep 28 seed 100028: success=False final_cov=0.670 max_cov=0.935 len=300 calls=38
+ep 29 seed 100029: success=False final_cov=0.343 max_cov=0.391 len=300 calls=38
+ep 30 seed 100030: success=False final_cov=0.848 max_cov=0.848 len=300 calls=38
+ep 31 seed 100031: success=False final_cov=0.745 max_cov=0.908 len=300 calls=38
+ep 32 seed 100032: success=False final_cov=0.924 max_cov=0.927 len=300 calls=38
+ep 33 seed 100033: success=False final_cov=0.914 max_cov=0.939 len=300 calls=38
+ep 34 seed 100034: success=True final_cov=0.983 max_cov=0.983 len=289 calls=37
+ep 35 seed 100035: success=False final_cov=0.931 max_cov=0.931 len=300 calls=38
+ep 36 seed 100036: success=True final_cov=0.953 max_cov=0.953 len=162 calls=21
+ep 37 seed 100037: success=False final_cov=0.368 max_cov=0.950 len=300 calls=38
+ep 38 seed 100038: success=True final_cov=0.961 max_cov=0.961 len=146 calls=19
+ep 39 seed 100039: success=True final_cov=0.958 max_cov=0.958 len=85 calls=11
+ep 40 seed 100040: success=True final_cov=0.951 max_cov=0.951 len=256 calls=32
+ep 41 seed 100041: success=True final_cov=0.968 max_cov=0.968 len=88 calls=11
+ep 42 seed 100042: success=False final_cov=0.940 max_cov=0.940 len=300 calls=38
+ep 43 seed 100043: success=False final_cov=0.917 max_cov=0.917 len=300 calls=38
+ep 44 seed 100044: success=False final_cov=0.942 max_cov=0.942 len=300 calls=38
+ep 45 seed 100045: success=False final_cov=0.934 max_cov=0.934 len=300 calls=38
+ep 46 seed 100046: success=True final_cov=0.956 max_cov=0.956 len=199 calls=25
+ep 47 seed 100047: success=True final_cov=0.958 max_cov=0.958 len=143 calls=18
+ep 48 seed 100048: success=False final_cov=0.091 max_cov=0.872 len=300 calls=38
+ep 49 seed 100049: success=True final_cov=0.962 max_cov=0.962 len=232 calls=29
+{'ckpt': 'lerobot/diffusion_pusht', 'k': 16, 'mode': 'm=8', 'train_steps': '', 'train_seed': '', 'weights': 'pretrained', 'episodes': 50, 'seed0': 100000, 'success_rate': 0.56, 'mean_final_coverage': 0.8366, 'mean_max_coverage': 0.8908, 'ms_per_call': 549.2056, 'calls_per_episode': 28.9, 'mean_ep_len': 227.4, 'device': 'NVIDIA A100 80GB PCIe'}
+done at Sun Dec  6 16:10:26 EST 2026

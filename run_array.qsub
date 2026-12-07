@@ -1,0 +1,46 @@
+#!/bin/bash -l
+# SGE job array: one task = train one (k, seed) checkpoint, then evaluate it in each listed mode.
+# Task i runs line i of the plan file (comment lines starting with # are ignored).
+#
+#   qsub -t 1-4  -v PLAN=plans/step1_seeds.txt  run_array.qsub   # step 1: seeds 1,2 for k=1 and k=8
+#   qsub -t 1-12 -v PLAN=plans/step2_ksweep.txt run_array.qsub   # step 2: k=2,4,16,32 x seeds 0,1,2
+#
+# Re-submitting is safe: an existing checkpoint is not retrained and an eval already in results.csv is skipped.
+#$ -P rlvn
+#$ -N pusht_arr
+#$ -l gpus=1
+#$ -l gpu_c=7.0
+# our torch builds (2.4.1+cu121, 2.6+cu124) have no kernels for Blackwell (sm_120): keep off RTX PRO 6000 nodes
+#$ -l gpu_type=!RTXP6000
+#$ -pe omp 4
+#$ -l h_rt=02:00:00
+#$ -j y
+#$ -o /projectnb/rlvn/students/alexiosk/final_proj/logs/$JOB_NAME.$JOB_ID.$TASK_ID.log
+
+set -euo pipefail
+cd /projectnb/rlvn/students/alexiosk/final_proj
+set +u; source env.sh; set -u
+: "${PLAN:?pass -v PLAN=plans/<file>.txt}"
+LINE=$(grep -v '^\s*#' "$PLAN" | grep -v '^\s*$' | sed -n "${SGE_TASK_ID}p")
+[ -n "$LINE" ] || { echo "no line $SGE_TASK_ID in $PLAN"; exit 1; }
+read -r K SEED MODES <<< "$LINE"
+STEPS=${STEPS:-50000}
+CK=ckpt/k${K}_s${SEED}.pt
+echo "task $SGE_TASK_ID of job $JOB_ID on $(hostname) at $(date): K=$K SEED=$SEED MODES=$MODES STEPS=$STEPS"
+nvidia-smi --query-gpu=name --format=csv,noheader
+
+if [ -f "$CK" ]; then
+    echo "checkpoint $CK exists -> skipping training"
+else
+    python train.py --k "$K" --seed "$SEED" --steps "$STEPS" --out "$CK.partial"
+    mv "$CK.partial" "$CK"      # only a finished run gets the final name
+fi
+
+for M in ${MODES//,/ }; do
+    case "$M" in
+        ens) python eval.py --ckpt "$CK" --ensemble --skip_existing ;;
+        k)   python eval.py --ckpt "$CK" --m "$K"   --skip_existing ;;
+        *)   python eval.py --ckpt "$CK" --m "$M"   --skip_existing ;;
+    esac
+done
+echo "done at $(date)"

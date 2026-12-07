@@ -1,0 +1,18 @@
+task 9 of job 9125726 on scc-b04 at Sun Dec  6 15:40:49 EST 2026: K=16 SEED=2 MODES=k,1,ens STEPS=50000
+NVIDIA RTX PRO 6000 Blackwell Server Edition
+device=cuda args={'k': 16, 'steps': 50000, 'bs': 256, 'lr': 0.0003, 'wd': 1e-06, 'warmup': 500, 'ema': 0.999, 'seed': 2, 'data': 'data/pusht/pusht_cchi_v7_replay.zarr', 'out': 'ckpt/k16_s2.pt.partial', 'log_every': 500}
+/projectnb/rlvn/students/alexiosk/final_proj/.env/lib/python3.10/site-packages/torch/cuda/__init__.py:230: UserWarning: 
+NVIDIA RTX PRO 6000 Blackwell Server Edition with CUDA capability sm_120 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_50 sm_60 sm_70 sm_75 sm_80 sm_86 sm_90.
+If you want to use the NVIDIA RTX PRO 6000 Blackwell Server Edition GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+206 episodes, 25650 steps
+Traceback (most recent call last):
+  File "/projectnb/rlvn/students/alexiosk/final_proj/train.py", line 56, in <module>
+    offs = torch.arange(args.k, device=dev)
+RuntimeError: CUDA error: no kernel image is available for execution on the device
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

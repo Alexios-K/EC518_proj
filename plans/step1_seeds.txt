@@ -1,0 +1,5 @@
+# K SEED MODES   (MODES: comma list of m values, "k" = m=K, "ens" = temporal ensembling)
+1 1 1
+1 2 1
+8 1 1,4,8,ens
+8 2 1,4,8,ens
