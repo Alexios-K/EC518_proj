@@ -1,6 +1,7 @@
 # environments, caches, data and weights stay on project space, not in git
 .env/
 .env_lerobot/
+.env_rl/
 .cache/
 data/
 ckpt/
@@ -8,3 +9,6 @@ ckpt/
 *.partial
 __pycache__/
 *.pyc
+rl/results*/**/model.zip
+rl/results*/**/vecnormalize.pkl
+logs/
