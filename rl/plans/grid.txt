@@ -1,0 +1,13 @@
+# K SEED ENV_STEPS OUTDIR
+1 0 3000000 results
+1 1 3000000 results
+1 2 3000000 results
+2 0 3000000 results
+2 1 3000000 results
+2 2 3000000 results
+4 0 3000000 results
+4 1 3000000 results
+4 2 3000000 results
+8 0 3000000 results
+8 1 3000000 results
+8 2 3000000 results

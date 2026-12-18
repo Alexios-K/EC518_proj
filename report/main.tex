@@ -1,0 +1,386 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figs/}}
+\newcommand{\cov}{\mathrm{cov}}
+
+\begin{document}
+
+\title{Does Predicting Several Actions at Once Help?\\
+Isolating Action Chunking in Imitation and Reinforcement Learning}
+
+\author{\IEEEauthorblockN{Jason Redick}
+\IEEEauthorblockA{Boston University\\
+jredick@bu.edu}
+\and
+\IEEEauthorblockN{Alexios Kontothanassis}
+\IEEEauthorblockA{Boston University\\
+alexiosk@bu.edu}}
+
+\maketitle
+
+\begin{abstract}
+Action chunking, where a policy predicts a short sequence of future actions instead of a single one, is credited with large gains in recent robot learning systems such as ACT and Diffusion Policy. In those systems, however, chunking arrives together with new architectures, generative losses and observation histories, so its own contribution is hard to separate. We isolate it. On the PushT manipulation task we train one small convolutional policy with identical data, training budget and initialization, and change only the chunk length $k\in\{1,2,4,8,16,32\}$ and how chunks are executed. Across 18 policies (three seeds each), executing a predicted chunk before re-planning raises success from 0.16 to 0.42 at $k=8$ while calling the network nine times less often, but training on chunks alone, while still re-planning every step, gives no detectable benefit. Performance collapses for chunks longer than eight steps. Failure analysis points to a simple mechanism: a single-frame policy that re-plans every step has fixed points where it freezes, and executing a chunk carries it through them. We then ask the same question for reinforcement learning. With Proximal Policy Optimization (PPO) in a chunked action space and a fixed budget of 10M environment steps, chunks of four actions more than double final coverage over single-step control (0.41 vs.\ 0.17). When PPO instead fine-tunes a behavior-cloned policy, the effect reverses: short chunks ($k\le2$) recover and improve on behavior cloning, while long chunks ($k\ge4$) degrade it.
+\end{abstract}
+
+\begin{IEEEkeywords}
+imitation learning, behavior cloning, action chunking, reinforcement learning, robot manipulation
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+A common way to teach a robot a task is to collect demonstrations and train a neural network to copy them. The simplest form, behavior cloning (BC), maps the current observation to the next action and is trained with supervised learning \cite{pomerleau1989alvinn}. BC is easy to train but has a well-known weakness: it only sees states the demonstrator visited. At test time a small mistake moves the robot to a slightly unfamiliar state, the next mistake tends to be larger, and errors compound. Ross et al.\ showed that the expected cost of this drift can grow quadratically with the task horizon \cite{ross2011dagger}. Their remedy, DAgger, asks an expert to label the states the learner actually visits, which is not possible in most offline settings.
+
+\emph{Action chunking} has become a popular alternative fix. Instead of one action, the policy outputs the next $k$ actions from a single observation, and the robot executes some or all of them before observing again. ACT \cite{zhao2023act} reported that chunking turned a nearly useless policy into a capable one on bimanual manipulation, and Diffusion Policy \cite{chi2023diffusion} generates 16-step action sequences and executes 8 at a time. Both systems, however, change many things at once: transformers or U-Nets, conditional VAEs or diffusion losses, and multiple observation frames. It is therefore hard to say how much of their improvement comes from chunking itself, and which part of chunking matters: \emph{learning} to predict a sequence, or \emph{executing} it open-loop.
+
+This project isolates chunking. We hold a small convolutional policy, the data, the optimizer, the training budget and even the random data order fixed, and vary only the chunk length $k$ and the number of actions $m$ executed before re-planning. Our proposal stated three hypotheses: (H1) chunked policies ($k>1$) outperform single-step BC; (H2) very long chunks hurt, because the robot cannot react while a chunk runs, so an intermediate $k$ is best; and (H3) averaging overlapping chunks (temporal ensembling) gives a small further improvement. Following feedback at our midway presentation, we extend the question to reinforcement learning (RL), where chunking changes the decision problem the agent faces rather than the supervised target.
+
+Our contributions are:
+\begin{itemize}
+\item A controlled study of 18 BC policies on PushT that separates the effect of \emph{training} on chunks from \emph{executing} them, with three execution modes and paired statistics across seeds.
+\item Evidence for a concrete mechanism: re-planning every step lets a single-frame policy freeze at fixed points, and executing chunks removes this failure mode entirely in our runs.
+\item A matched-budget study of PPO in a chunked action space, showing that chunks of 4--8 actions substantially improve coverage at a fixed number of environment steps, and a demo-initialized experiment in which the effect reverses: fine-tuning from BC improves short-chunk policies but degrades long-chunk ones.
+\end{itemize}
+
+\section{Related Work}
+
+\textbf{Behavior cloning and compounding error.} BC dates back at least to ALVINN \cite{pomerleau1989alvinn}. Ross et al.\ \cite{ross2011dagger} formalized its covariate-shift problem and proposed DAgger, which requires an interactive expert. The robomimic study \cite{mandlekar2021robomimic} examined which design choices matter when learning from offline human demonstrations, varying one factor at a time; we adopt the same methodology for chunking.
+
+\textbf{Action chunking.} ACT \cite{zhao2023act} trains a transformer with a conditional VAE objective to predict chunks of future joint positions and introduces \emph{temporal ensembling}, which queries the policy every step and averages all predictions for the current time step with exponentially decaying weights. Its ablation is the closest prior evidence to ours: with ensembling off, success averaged over simulated bimanual tasks rose from 1\% at $k=1$ to 44\% at $k=100$, tapering for longer chunks, and chunking also helped simpler baselines. That study, however, ran at 50\,Hz on bimanual tasks with a coarse grid ($k\in\{1,10,100,200,400\}$) and did not separate training on chunks from executing them. Diffusion Policy \cite{chi2023diffusion} represents the policy as a conditional denoising diffusion process over action sequences, which handles multimodal demonstrations well; on PushT it predicts 16 actions and executes 8 in a receding-horizon fashion. Liu et al.\ \cite{liu2024bid} analyze chunking as a trade-off between temporal consistency and reactivity and propose Bidirectional Decoding, which samples several chunks per step and selects one; they find shorter horizons preferable in stochastic settings. Yuan \cite{yuan2024unpacking} ablates the components of Diffusion Policy individually on ManiSkill and Adroit, including action-sequence execution. Our study differs in using a deterministic regression policy, a fine chunk grid on a multimodal 10\,Hz task, compute matched across $k$, and an explicit separation of prediction length $k$ from execution length $m$.
+
+\textbf{Temporal abstraction in RL.} Acting at a coarser time scale is an old idea in RL. The options framework \cite{sutton1999options} treats temporally extended actions as semi-Markov decisions, and learned action repetition \cite{sharma2017repeat} lets an agent commit to an action for several steps. Q-chunking \cite{li2025qchunking} runs RL directly in a chunked action space, using temporally consistent behavior from offline data for exploration and unbiased $n$-step backups for value learning. DPPO \cite{ren2024dppo} fine-tunes chunked diffusion policies with PPO. We use the simplest version of this idea, PPO \cite{schulman2017ppo} with Gaussian policies over chunks, so that the comparison with single-step control differs only in the chunk length.
+
+\section{Method}
+
+\subsection{Problem setup}
+We consider a robot that at time $t$ receives an observation $o_t$ and outputs an action $a_t\in\mathbb{R}^2$ (a target position for the pusher). A demonstration dataset $\mathcal{D}$ contains $N$ trajectories $\{(o_t,a_t)\}_{t=0}^{T_i-1}$. A chunked policy $\pi_\theta$ maps one observation to $k$ actions,
+\begin{equation}
+\pi_\theta(o_t) = (\hat a_t, \hat a_{t+1}, \dots, \hat a_{t+k-1}) \in \mathbb{R}^{2k}.
+\end{equation}
+Single-step BC is the special case $k=1$.
+
+\subsection{Training objective}
+For each time step we regress the next $k$ demonstrated actions with an L1 loss, averaged over the chunk. Steps past the end of an episode are padded and masked out:
+\begin{equation}
+\mathcal{L}(\theta)=\mathbb{E}_{t\sim\mathcal{D}}\left[\frac{\sum_{j=0}^{k-1} M_{t+j}\,\lVert \hat a_{t+j}-a_{t+j}\rVert_1}{\sum_{j=0}^{k-1} M_{t+j}}\right],
+\label{eq:bc}
+\end{equation}
+where $M_{t+j}=1$ if step $t+j$ lies inside the episode and 0 otherwise. Actions are min-max normalized to $[-1,1]$. Only the size of the output layer depends on $k$; everything else is shared.
+
+\subsection{Executing chunks}
+At test time the policy is queried, and the first $m\le k$ predicted actions are executed before it is queried again. We evaluate three modes (Fig.~\ref{fig:chunk}):
+\begin{itemize}
+\item \textbf{Re-plan every step} ($m=1$): only the first action of each chunk is used, so the policy is as reactive as single-step BC but was trained on chunks.
+\item \textbf{Execute the chunk} ($m=k$, plus $m=4$ for $k=8$): the robot runs $m$ actions open-loop.
+\item \textbf{Temporal ensembling} \cite{zhao2023act}: the policy is queried every step, and the action applied at time $t$ averages every prediction made for $t$ by the last $k$ queries. Indexing these predictions from oldest ($i=0$) to newest, $a_t=\sum_i w_i \hat a_t^{(i)}/\sum_i w_i$ with $w_i=\exp(-\alpha i)$ and $\alpha=0.01$, as in ACT.
+\end{itemize}
+Comparing $k=1$ with $(k=8, m=1)$ isolates the effect of the training target; comparing $(k=8,m=1)$ with $(k=8,m=8)$ isolates the effect of execution with the same network.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.40cm,y=0.42cm,font=\scriptsize]
+\draw[gray,thick,->] (0,0) -- (20.3,0);
+\foreach \x in {0,4,8,12}{\fill[orange!85!black] (\x,0.05) -- (\x-0.25,-0.55) -- (\x+0.25,-0.55) -- cycle;}
+\draw[gray] (16,0.15) -- (16,-0.15);
+\node[anchor=north,gray] at (0,-0.6) {$t=0$};
+\node[anchor=north,gray] at (16,-0.6) {$t=16$};
+\foreach \y/\x in {4/0,3/4,2/8,1/12}{
+  \fill[blue!60!black] (\x,\y) rectangle (\x+4,\y+0.6);
+  \fill[blue!20] (\x+4,\y) rectangle (\x+8,\y+0.6);}
+\node[anchor=west,white] at (0.1,4.3) {executed};
+\node[anchor=west,blue!60!black] at (4.1,4.3) {discarded};
+\end{tikzpicture}
+\caption{Chunk execution with $k=8$ and $m=4$. Each orange marker is a network query on one observation; the policy predicts 8 actions, the first 4 are executed (dark) and the rest discarded (light) before the next query.}
+\label{fig:chunk}
+\end{figure}
+
+\subsection{Policy network}
+The policy sees one 96$\times$96 RGB frame and the pusher's position. An 84$\times$84 crop (random during training, centered at evaluation), scaled to $[0,1]$ and shifted by $-0.5$, passes through five 3$\times$3 convolutions with 32, 64, 128, 256 and 256 channels (strides 1, 2, 2, 2, 2), each followed by GroupNorm with 8 groups and ReLU. The resulting 6$\times$6$\times$256 map is flattened without pooling, so spatial layout is kept, and a fully connected layer gives a 256-dimensional feature. This feature is concatenated with the normalized pusher position and passed through an MLP with two hidden layers of 512 units that outputs $2k$ values. The model has about 3.74M parameters, most of them in the fully connected layer after the encoder. We use no observation history, so any benefit of chunking cannot come from temporal context in the input.
+
+\subsection{Chunked reinforcement learning}
+For RL we turn the environment into a decision process over chunks. A wrapper executes all $k$ actions of a chunk $A_t=(a_t,\dots,a_{t+k-1})$ and returns the discounted sum of their rewards,
+\begin{equation}
+R_t=\sum_{j=0}^{k-1}\gamma^{j} r_{t+j},
+\end{equation}
+together with the next decision state $s_{t+k}$, ending early if the episode ends mid-chunk. To keep the effective horizon identical in real time for every $k$, the per-decision discount is $\Gamma=\gamma^k$ with $\gamma=0.99$, and the Generalized Advantage Estimation \cite{schulman2016gae} parameter is $\lambda^k$ with $\lambda=0.95$:
+\begin{equation}
+\hat A_t=\sum_{l\ge 0}(\Gamma\lambda^k)^l\,\delta_{t+lk},\qquad \delta_t=R_t+\Gamma V(s_{t+k})-V(s_t).
+\end{equation}
+The policy is a diagonal Gaussian over $\mathbb{R}^{2k}$ with a state-independent learned standard deviation, trained with the PPO clipped objective \cite{schulman2017ppo},
+\begin{equation}
+L^{\mathrm{CLIP}}(\theta)=\mathbb{E}_t\!\left[\min\!\big(\rho_t\hat A_t,\ \mathrm{clip}(\rho_t,1-\epsilon,1+\epsilon)\hat A_t\big)\right],
+\end{equation}
+where $\rho_t=\pi_\theta(A_t\mid s_t)/\pi_{\theta_\text{old}}(A_t\mid s_t)$ and $\epsilon=0.2$. With an equal budget of environment steps, a $k$-chunk agent makes $k$ times fewer decisions, each of which must be credited over $300/k$ decisions per episode instead of 300.
+
+\subsection{Demo-initialized RL}
+To test whether RL can improve on BC, we first behavior-clone the PPO policy network on the demonstrations, using the same low-dimensional state the RL agent sees and a masked MSE loss on the next $k$ actions (30k gradient steps). PPO then fine-tunes this network at a learning rate of $10^{-4}$. During the first 100k environment steps only the value function trains while the policy stays frozen, the exploration standard deviation is reset to 0.08, and PPO updates stop early when the approximate KL divergence exceeds 0.02.
+
+\subsection{Differences from prior work}
+Unlike ACT \cite{zhao2023act}, we use no transformer, no CVAE and no action-conditioned latent, and we predict planar target positions at 10\,Hz rather than joint positions at 50\,Hz. Unlike Diffusion Policy \cite{chi2023diffusion}, our policy is deterministic and sees a single frame. All training and evaluation code for both parts, including the chunk wrapper, the execution modes and the failure analysis, was written for this project; the only external components are the PushT simulator, the demonstration data, Stable-Baselines3 \cite{raffin2021sb3}, and a pretrained Diffusion Policy checkpoint used only as a reference.
+
+\section{Experimental Setup}
+
+\subsection{Task and data}
+PushT, which originates from Florence et al.\ \cite{florence2021ibc} and was adapted by Chi et al.\ \cite{chi2023diffusion}, asks a circular pusher to push a T-shaped block into a fixed goal pose in a 2-D physics simulation (gym-pusht). Success is defined by the simulator as covering at least 95\% of the goal region. The task is multimodal: the block can often be pushed around either side. We use the original Diffusion Policy demonstrations \cite{chi2023diffusion}: 206 human teleoperated episodes with 25,650 steps at 10\,Hz. Each observation is a 96$\times$96 RGB image and the pusher's $(x,y)$ position; each action is a 2-D target position. All 206 episodes are used for training; evaluation is done in the simulator, not on held-out demonstrations.
+
+\subsection{Imitation-learning protocol}
+Every policy is trained for 50k steps with batch size 256, AdamW at learning rate $3\times10^{-4}$ with cosine decay, and an exponential moving average of the weights (0.999). For each training seed, the data order, crops and network initialization are identical across all $k$, so differences come from the training target alone. The grid is $k\in\{1,2,4,8,16,32\}$ $\times$ three seeds, 18 checkpoints in total, which took 9.3 GPU-hours on Boston University's Shared Computing Cluster. Each checkpoint is evaluated in every applicable execution mode on the same 50 start states (environment seeds 100000--100049) with a 300-step limit. As a reference we evaluate the pretrained LeRobot \cite{cadene2024lerobot} Diffusion Policy checkpoint on the same start states.
+
+\subsection{Reinforcement-learning protocol}
+The RL agents observe the low-dimensional state: pusher $(x,y)$, block $(x,y)$ and block angle as $(\sin,\cos)$, scaled to $[-1,1]$. The reward is the simulator's dense coverage reward, $r_t=\mathrm{clip}(\cov_t/0.95,0,1)$. During training the episode is not ended at success, so finishing early is never penalized by lost reward; evaluation uses the normal success termination. We use Stable-Baselines3 PPO \cite{raffin2021sb3} with separate 256$\times$256 MLPs for policy and value, learning rate $3\times10^{-4}$, no entropy bonus, reward normalization, 16 parallel environments, about 4096 environment steps per update, and 10 epochs of 4 minibatches. Every $k\in\{1,2,4,8\}$ gets the same budget of 10M environment steps and the same number of gradient updates, with three seeds each (17 CPU-node-hours in total; the simulator is CPU-bound and the networks are small). Agents are evaluated with the mean action every 100k steps on the same 50 start states as above. We report the mean final coverage over the last 11 evaluations (9M--10M steps) to reduce evaluation noise. The demo-initialized experiment uses the same evaluation, $k\in\{1,2,4,8\}$ with three seeds each, and 2M environment steps per run (2.7 CPU-node-hours in total).
+
+\subsection{Metrics and statistics}
+We report \emph{success rate}, \emph{final coverage} (goal overlap at the end of the episode, a less noisy measure than the 0.95 threshold) and \emph{network calls per episode}, a device-independent compute measure. Wall-clock time per call is not comparable across our runs, which landed on different GPU types. For BC, means and standard errors are taken across the three training seeds. Paired comparisons use seed-level differences with a $t$-interval (two degrees of freedom), a hierarchical bootstrap over seeds and episodes, and McNemar's test over the 150 paired episodes. For RL we use Welch $t$-intervals on per-seed final coverage.
+
+\section{Results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{a_metric_vs_k.pdf}
+\caption{Success rate (left) and final coverage (right) of BC policies versus chunk length $k$ (log scale), for three execution modes. Points are means over three training seeds with standard-error bars; each seed is evaluated on 50 episodes. The dashed line is the pretrained Diffusion Policy.}
+\label{fig:curve}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Imitation-learning results. Mean $\pm$ standard error over three training seeds, 50 evaluation episodes each. At $k=1$ all modes coincide.}
+\label{tab:bc}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rllll@{}}
+\toprule
+$k$ & Mode & Success & Final coverage & Calls/ep.\\
+\midrule
+1 & (all) & $0.16\pm0.05$ & $0.56\pm0.00$ & 278\\
+\midrule
+2 & $m=1$ & $0.16\pm0.01$ & $0.57\pm0.03$ & 280\\
+  & $m=2$ & $0.25\pm0.04$ & $0.61\pm0.02$ & 135\\
+  & ensemble & $0.30\pm0.04$ & $0.63\pm0.01$ & 264\\
+\midrule
+4 & $m=1$ & $0.25\pm0.04$ & $0.57\pm0.03$ & 270\\
+  & $m=4$ & $0.32\pm0.05$ & $0.69\pm0.01$ & 65\\
+  & ensemble & $0.26\pm0.02$ & $0.63\pm0.03$ & 265\\
+\midrule
+8 & $m=1$ & $0.21\pm0.02$ & $0.56\pm0.02$ & 270\\
+  & $m=4$ & $0.34\pm0.01$ & $0.69\pm0.03$ & 65\\
+  & $m=8$ & $\mathbf{0.42\pm0.01}$ & $0.69\pm0.03$ & 31\\
+  & ensemble & $0.35\pm0.06$ & $0.69\pm0.02$ & 253\\
+\midrule
+16 & $m=1$ & $0.17\pm0.02$ & $0.56\pm0.02$ & 278\\
+   & $m=16$ & $0.20\pm0.02$ & $0.40\pm0.01$ & 17\\
+   & ensemble & $0.19\pm0.05$ & $0.42\pm0.01$ & 276\\
+\midrule
+32 & $m=1$ & $0.13\pm0.01$ & $0.42\pm0.02$ & 284\\
+   & $m=32$ & $0.05\pm0.01$ & $0.17\pm0.01$ & 10\\
+   & ensemble & $0.01\pm0.01$ & $0.06\pm0.01$ & 299\\
+\midrule
+\multicolumn{2}{@{}l}{Diffusion Policy} & $0.56\pm0.07$ & $0.84\pm0.03$ & 29\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Chunk length: rise, then collapse}
+Fig.~\ref{fig:curve} and Table~\ref{tab:bc} summarize the 18 policies. When the chunk is executed ($m=k$), success rises from 0.16 at $k=1$ to 0.25, 0.32 and 0.42 at $k=2,4,8$, then collapses to 0.20 at $k=16$ and 0.05 at $k=32$. Final coverage follows the same shape. This supports H1 and H2: there is an intermediate best chunk length, around 8 steps (0.8\,s) on PushT, though with three seeds per point the exact peak is uncertain. The long-chunk failure is informative. At $k=16$ the full-chunk mode reaches a high \emph{maximum} coverage during the episode (0.74) but ends low (0.40): open-loop chunks that long bring the block near the goal and then push it past. At $k=32$ even re-planning every step is worse than $k=1$ (coverage 0.42 vs.\ 0.56), suggesting that fitting 32 future steps from one frame also degrades the first predicted action.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{b_k1_vs_k8.pdf}
+\caption{Training versus execution. Bars are means over three seeds with standard-error bars; dots are individual seeds. The first two bars are the same network trained on 1 or 8 actions, both re-planning every step.}
+\label{fig:k1k8}
+\end{figure}
+
+\subsection{Executing the chunk is what helps}
+Fig.~\ref{fig:k1k8} separates the two parts of chunking. The $k=1$ policy and the $k=8$ policy that re-plans every step share the network, seed and data order and differ only in their training target. Their success differs by $+0.05$ (per seed $+0.10$, $+0.14$, $-0.10$; 95\% $t$-interval $[-0.27,+0.37]$; hierarchical bootstrap $[-0.11,+0.18]$; McNemar $p=0.35$), and final coverage is unchanged ($+0.01$, $[-0.07,+0.08]$). We therefore see \emph{no detectable benefit from training on chunks alone}, although with three seeds an effect of about $\pm0.1$ success cannot be ruled out.
+
+Executing the chunk is a different story. The same $k=8$ network executing all eight actions beats $k=1$ by $+0.26$ success (per seed $+0.28$, $+0.32$, $+0.18$; $[+0.08,+0.44]$), and beats itself re-planning every step by $+0.21$ ($[+0.07,+0.36]$), while calling the network 31 instead of 278 times per episode. Temporal ensembling gives a similar coverage gain over $k=1$ ($+0.14$, $[+0.07,+0.21]$), but its success gain varies widely by seed ($+0.24$, $+0.34$, $-0.02$) and is not significant. H3 is therefore not supported: averaging overlapping chunks is no better than simply executing them, and at $k=32$, where ensembling averages predictions made up to 3\,s apart, it is the worst mode.
+
+\subsection{Why execution helps: freezing}
+To explain this, we re-ran every failed episode of the seed-0 models and measured whether the pusher was essentially stationary (moving less than 5\,px) during its last 100 steps (Table~\ref{tab:freeze}). About a quarter of $k=1$ failures froze, more than half of the failures of the $k=8$ policy that re-plans every step froze, and none froze once chunks were executed. A deterministic policy that maps one frame to one action has fixed points: if the pusher stops, the image does not change, so the next command is the same one. Re-planning every step can lock into such a point indefinitely, whereas an executed chunk moves the pusher through it. Executed chunks trade this failure for another. In a hand inspection of five failures per configuration, the $k=1$ failures were four stuck episodes and one overshoot; the $k=8$ full-chunk failures were two pushes toward the wrong side of the T, one overshoot and two slow or wandering episodes; and the $k=32$ failures were three wrong-side pushes and two others. Long chunks fail by pushing confidently in the wrong direction, not by freezing. Fig.~\ref{fig:strips} shows one start state run with both policies.
+
+\begin{table}[t]
+\centering
+\caption{Failed episodes (seed-0 models) in which the pusher is frozen (moves $<5$\,px) for its last 100 steps.}
+\label{tab:freeze}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Policy & Frozen / failures & Share\\
+\midrule
+$k=1$ & 10 / 44 & 23\%\\
+$k=8$, re-plan every step ($m=1$) & 21 / 39 & 54\%\\
+$k=8$, execute chunk ($m=8$) & 0 / 30 & 0\%\\
+$k=32$, execute chunk & 0 / 49 & 0\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{strip_k1_fail.png}\\[2pt]
+\includegraphics[width=0.92\textwidth]{strip_k8m8_success.png}
+\caption{The same start state (environment seed 100006) run with $k=1$ (top, final coverage 0.06, failure) and with $k=8$ executing full chunks (bottom, final coverage 0.97, success). The red cross marks the commanded target position; the green T is the goal.}
+\label{fig:strips}
+\end{figure*}
+
+\subsection{Compute and the Diffusion Policy reference}
+Fig.~\ref{fig:compute} plots success against network calls per episode. Executing chunks moves policies up and to the left: our best setting succeeds more often than any every-step mode while calling the network nine times less. The pretrained Diffusion Policy remains clearly better (0.56 success, 0.84 coverage) at a similar number of calls (29), but this is not a controlled comparison. It uses two observation frames, a ResNet-18 encoder and a generative model with 100 denoising steps per call, about 550\,ms per call against about 1\,ms for our network. Executing chunks with a small deterministic network closes roughly two-thirds of the success gap between single-step BC and Diffusion Policy (0.16 to 0.42, against 0.56), but less than half of the coverage gap (0.56 to 0.69, against 0.84). We expect multimodal action modeling and observation history to account for much of the rest, but we did not test this.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{c_calls_vs_success.pdf}
+\caption{Network calls per episode (log scale) versus success rate. Means and standard errors over three seeds.}
+\label{fig:compute}
+\end{figure}
+
+\subsection{Reinforcement learning with chunks}
+Table~\ref{tab:rl} and Fig.~\ref{fig:rl} show PPO trained from scratch for 10M environment steps. No setting solves PushT: across all 12 runs and 101 evaluations each, exactly one episode succeeded. The agents learn to push the block toward the goal but not to align it, and even the best setting stays below the weakest image-based BC policy (0.41 vs.\ 0.56 coverage; observations and training signals differ, so this is not a controlled comparison). Chunking, however, has a large effect at this budget. Relative to $k=1$, final coverage is higher by $+0.25$ for $k=4$ (Welch 95\% interval $[+0.09,+0.41]$, $p=0.01$; every $k=4$ seed beats every $k=1$ seed), $+0.16$ for $k=8$ ($[+0.05,+0.27]$, $p=0.02$) and $+0.11$ for $k=2$ ($[-0.04,+0.26]$, $p=0.11$). The $k=1$ agents hardly improve after 3M steps.
+
+\begin{table}[t]
+\centering
+\caption{PPO from scratch, 10M environment steps. Final coverage is the mean over the last 11 evaluations; mean $\pm$ standard error over three seeds. Std is the learned exploration standard deviation at 10M steps in normalized action units.}
+\label{tab:rl}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlccc@{}}
+\toprule
+$k$ & Final coverage & Per seed & Std & Decisions\\
+\midrule
+1 & $0.17\pm0.03$ & 0.22, 0.14, 0.14 & 0.06 & 10M\\
+2 & $0.28\pm0.04$ & 0.26, 0.21, 0.36 & 0.12 & 5M\\
+4 & $\mathbf{0.41\pm0.05}$ & 0.46, 0.46, 0.33 & 0.23 & 2.5M\\
+8 & $0.33\pm0.03$ & 0.39, 0.29, 0.30 & 0.45 & 1.25M\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{rl_scratch_curves.png}
+\caption{PPO from scratch: mean final coverage on the 50 evaluation start states versus environment steps. Lines are means over three seeds; bands show the minimum and maximum across seeds. Success stayed at zero throughout, except for one episode.}
+\label{fig:rl}
+\end{figure}
+
+Two effects plausibly explain this. First, credit assignment: with $k=4$ an episode has 75 decisions instead of 300, so advantages propagate over fewer steps. Second, exploration: Gaussian noise held across a chunk moves the pusher coherently, whereas independent per-step noise at 10\,Hz mostly jitters in place. The learned standard deviations are consistent with this picture. The $k=1$ agents collapsed their exploration to 0.06, settling early on a weak policy, while $k=8$ still explores heavily (0.45), because its 16-dimensional action space receives only 1.25M decisions of experience. As in imitation learning, performance rises and then falls with $k$, but the $k=4$ versus $k=8$ difference ($+0.09$, $[-0.07,+0.25]$, $p=0.19$) is not established, and since no run has converged these numbers describe performance at a fixed budget rather than final performance. Chunked agents are also cheaper to train: $k=8$ runs took 53 minutes on average against 124 minutes for $k=1$, because the network runs once per chunk.
+
+\subsection{Demo-initialized RL}
+Table~\ref{tab:bcinit} and Fig.~\ref{fig:bcinit} report PPO fine-tuning from BC for $k\in\{1,2,4,8\}$, three seeds each, over 2M environment steps. BC on the low-dimensional state is weak for every $k$ (coverage 0.25--0.29, success at most 0.04), well below the image-based policies of the first part. With a single state and no velocity, an MSE regressor averages over the different ways the demonstrators pushed the block, and chunking barely changes this.
+
+\begin{table}[t]
+\centering
+\caption{PPO fine-tuning from BC, 2M environment steps, three seeds. ``After'' is the mean of the last three evaluations; ``Change'' is After minus BC with a 95\% $t$-interval over seeds. ``Scratch'' is PPO from scratch at the same 2M-step budget. Successes count evaluation episodes after the policy starts training, out of 2850.}
+\label{tab:bcinit}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$k$ & BC only & After & Change & Scratch & Succ.\\
+\midrule
+1 & $0.28\pm0.02$ & $0.32\pm0.09$ & $+0.04$ $[-0.33,+0.42]$ & 0.12 & 1\\
+2 & $0.25\pm0.01$ & $\mathbf{0.40\pm0.06}$ & $+0.14$ $[-0.13,+0.42]$ & 0.15 & 3\\
+4 & $0.26\pm0.01$ & $0.12\pm0.03$ & $\mathbf{-0.14}$ $[-0.21,-0.07]$ & 0.14 & 1\\
+8 & $0.29\pm0.00$ & $0.21\pm0.03$ & $-0.08$ $[-0.21,+0.05]$ & 0.16 & 10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{rl_bcinit_curves.png}
+\caption{PPO fine-tuning from BC: mean final coverage versus environment steps (step 0 is the BC policy). Lines are means over three seeds; bands show the minimum and maximum across seeds.}
+\label{fig:bcinit}
+\end{figure}
+
+Fine-tuning then behaves in opposite ways for short and long chunks. For $k=1$ and $k=2$, coverage dips to 0.10--0.18 within the first 0.5--0.8M steps on every seed and then climbs back. By 2M steps $k=2$ is above BC on all three seeds (0.40 on average, best 0.48), and $k=1$ on one seed (0.51). For $k=4$ and $k=8$, coverage briefly rises and then falls below BC in all six runs; for $k=4$ the drop is significant on its own ($-0.14$, $[-0.21,-0.07]$). Grouping short ($k\le2$) against long ($k\ge4$) chunks gives a difference in change of $+0.20$ ($[+0.07,+0.34]$, Welch $p=0.01$, 6 vs.\ 6 runs), but the grouping was chosen after seeing the data, so we treat it as descriptive. Starting from BC still helps at every $k$: after 2M steps every demo-initialized setting is at or above scratch PPO at the same budget. Neither approach produces meaningful success rates; most of $k=8$'s successes come from its BC policy in the first evaluations after training starts.
+
+This reverses the scratch result, where longer chunks learned faster. A plausible explanation, which we have not tested, is that the bottleneck differs. From scratch, the agent must explore and assign credit over a long horizon, and chunks help with both. Starting from BC, the policy already behaves reasonably and progress depends on precise local improvements. With $k=8$ the policy outputs 16 numbers instead of 2, and because the environment-step budget per update is held fixed, each update sees only 512 decisions instead of 4096. Both make the policy-gradient estimate noisier, so updates can drift away from the BC policy faster than the critic can correct them. The dip-and-recover pattern for short chunks resembles the familiar unlearning phase at the start of RL fine-tuning, before the critic is accurate, and the long-chunk runs had not leveled off at 2M steps, so a larger budget might let them recover.
+
+The grid also carries a methodological warning. A one-seed, 1M-step smoke test had suggested the opposite: $k=8$ improving from 0.30 to 0.46 while $k=1$ fell to 0.24. In the full grid the same $k=8$ configuration ends at 0.22, the other $k=8$ seeds decline, and $k=1$ seed 0 ends at 0.51. A single run's evaluations swing by about $\pm0.1$ from one 100k-step evaluation to the next, so single-seed conclusions are unreliable in this setting.
+
+Two implementation issues found during these smoke tests are worth reporting for anyone reusing the setup. First, gym-pusht's state-reset routine sets the block position before its angle, which displaces the block by about 87\,px; demonstration final states that reach 0.85 coverage as stored reach only 0.15 after reset, and BC trained on such reset states was no better than an untrained policy. We therefore train on the stored states directly. Second, PPO only learns from the stochastic policy, so the BC network's own exploration noise (0.22, about 57\,px per step) dragged the deterministic policy down (0.30 to 0.21 coverage in 200k steps); resetting it to 0.08 removed the collapse. These settings were chosen after observing the first smoke test on the same evaluation states. They were set once for all $k$ rather than tuned per $k$, but a standard deviation or learning rate scaled with the action dimension $2k$ might treat long chunks more fairly.
+
+\subsection{Discussion and limitations}
+Across both parts, the useful property of chunking is not that the network learns a better representation from multi-step targets, but that it commits to a short sequence of actions. In imitation, commitment removes freezing at fixed points of a single-frame policy; in RL, it shortens the decision horizon and makes exploration coherent. In both, too much commitment hurts, either by removing the ability to react (long open-loop chunks in BC) or by enlarging the action space faster than experience grows (RL at $k=8$). The demo-initialized results add an important qualification: once a policy already behaves reasonably, the larger action space and fewer decisions per update of long chunks make PPO fine-tuning less stable, so the best chunk length depends on what limits learning. The $k=1$ collapse in RL is a different mechanism from freezing in BC, so we regard this parallel as suggestive only.
+
+The main limitations are statistical and in scope. We use three seeds per configuration, so intervals are wide and some orderings (for example $k=4$ vs.\ $k=8$ in RL, or ensembling vs.\ full-chunk execution in BC) are not established. Each run is evaluated on 50 episodes, for a binomial standard error of about $\pm0.06$ on a single run's success rate. All results are on one task; the proposed second task (robomimic) was not run. The RL agents use one hyperparameter setting without an entropy bonus, which may explain why $k=1$ stopped exploring early, and the RL observations are states rather than images, so the RL and BC numbers are not directly comparable. The demo-initialized runs stop at 2M steps, before the long-chunk runs leveled off, and the RL comparisons are at fixed budgets rather than convergence. Finally, failure categories come from simple trajectory rules checked by hand on five episodes per configuration and are illustrative.
+
+\section{Conclusion and Future Work}
+We isolated action chunking in a small, fixed imitation-learning setup on PushT. Executing a predicted chunk of eight actions before re-planning raised success from 0.16 to 0.42 and cut network calls ninefold, while training on chunks but re-planning every step gave no detectable gain, and chunks longer than eight steps collapsed. Re-planning every step let single-frame policies freeze at fixed points, a failure that executed chunks eliminated in our runs. Temporal ensembling did not improve on simply executing chunks. In reinforcement learning, PPO in a chunked action space more than doubled final coverage at a fixed budget of environment steps, with the best results at four to eight actions per chunk. When PPO fine-tuned a behavior-cloned policy instead, the effect reversed: short chunks dipped and then improved on behavior cloning, while long chunks degraded it. Chunking helps when the bottleneck is exploration and long-horizon credit assignment, and can hurt when learning needs precise local improvements.
+
+Several directions follow directly. (1) \emph{Separating commitment from chunk structure in RL}: a $k=1$ agent with action repetition, or with temporally correlated exploration noise, would show whether the RL benefit comes from coherent exploration and a shorter horizon or from planning a sequence. Adding an entropy bonus would test whether $k=1$'s early collapse is a tuning artifact. (2) \emph{Making fine-tuning fair to long chunks}: longer runs to see whether $k\ge4$ recovers, exploration noise and learning rates scaled with the action dimension, and a fixed number of decisions (rather than environment steps) per update; and a comparison with Q-chunking-style off-policy learning \cite{li2025qchunking}, whose chunked critic is designed for this setting. (3) \emph{Adaptive chunk length}: since short chunks react better and long chunks avoid freezing, a policy could choose $m$ online, for example by re-planning when observations diverge from the chunk's expected outcome, in the spirit of Bidirectional Decoding \cite{liu2024bid}. (4) \emph{Closing the gap to Diffusion Policy} with controlled additions (two observation frames, then a multimodal action head) to attribute the remaining gap. (5) \emph{More tasks and seeds}, including a robomimic manipulation task, to test whether the best chunk length scales with control frequency and task timescale.
+
+\begin{thebibliography}{99}
+
+\bibitem{pomerleau1989alvinn}
+D.~A. Pomerleau, ``ALVINN: An autonomous land vehicle in a neural network,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 1989.
+
+\bibitem{ross2011dagger}
+S.~Ross, G.~Gordon, and D.~Bagnell, ``A reduction of imitation learning and structured prediction to no-regret online learning,'' in \emph{Proc. Int. Conf. Artificial Intelligence and Statistics (AISTATS)}, 2011.
+
+\bibitem{zhao2023act}
+T.~Z. Zhao, V.~Kumar, S.~Levine, and C.~Finn, ``Learning fine-grained bimanual manipulation with low-cost hardware,'' in \emph{Robotics: Science and Systems (RSS)}, 2023.
+
+\bibitem{chi2023diffusion}
+C.~Chi, Z.~Xu, S.~Feng, E.~Cousineau, Y.~Du, B.~Burchfiel, R.~Tedrake, and S.~Song, ``Diffusion Policy: Visuomotor policy learning via action diffusion,'' in \emph{Robotics: Science and Systems (RSS)}, 2023.
+
+\bibitem{mandlekar2021robomimic}
+A.~Mandlekar, D.~Xu, J.~Wong, \emph{et~al.}, ``What matters in learning from offline human demonstrations for robot manipulation,'' in \emph{Conference on Robot Learning (CoRL)}, 2021.
+
+\bibitem{liu2024bid}
+Y.~Liu \emph{et~al.}, ``Bidirectional decoding: Improving action chunking via closed-loop resampling,'' arXiv:2408.17355, 2024.
+
+\bibitem{yuan2024unpacking}
+X.~Yuan, ``Unpacking the individual components of Diffusion Policy,'' arXiv:2412.00084, 2024.
+
+\bibitem{florence2021ibc}
+P.~Florence, C.~Lynch, A.~Zeng, O.~Ramirez, A.~Wahid, L.~Downs, A.~Wong, J.~Lee, I.~Mordatch, and J.~Tompson, ``Implicit behavioral cloning,'' in \emph{Conference on Robot Learning (CoRL)}, 2021.
+
+\bibitem{sutton1999options}
+R.~S. Sutton, D.~Precup, and S.~Singh, ``Between MDPs and semi-MDPs: A framework for temporal abstraction in reinforcement learning,'' \emph{Artificial Intelligence}, vol.~112, pp.~181--211, 1999.
+
+\bibitem{sharma2017repeat}
+S.~Sharma, A.~S. Lakshminarayanan, and B.~Ravindran, ``Learning to repeat: Fine grained action repetition for deep reinforcement learning,'' in \emph{Int. Conf. Learning Representations (ICLR)}, 2017.
+
+\bibitem{li2025qchunking}
+Q.~Li, Z.~Zhou, and S.~Levine, ``Reinforcement learning with action chunking,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2025.
+
+\bibitem{ren2024dppo}
+A.~Z. Ren \emph{et~al.}, ``Diffusion policy policy optimization,'' arXiv:2409.00588, 2024.
+
+\bibitem{schulman2017ppo}
+J.~Schulman, F.~Wolski, P.~Dhariwal, A.~Radford, and O.~Klimov, ``Proximal policy optimization algorithms,'' arXiv:1707.06347, 2017.
+
+\bibitem{schulman2016gae}
+J.~Schulman, P.~Moritz, S.~Levine, M.~Jordan, and P.~Abbeel, ``High-dimensional continuous control using generalized advantage estimation,'' in \emph{Int. Conf. Learning Representations (ICLR)}, 2016.
+
+\bibitem{raffin2021sb3}
+A.~Raffin, A.~Hill, A.~Gleave, A.~Kanervisto, M.~Ernestus, and N.~Dormann, ``Stable-Baselines3: Reliable reinforcement learning implementations,'' \emph{Journal of Machine Learning Research}, vol.~22, no.~268, pp.~1--8, 2021.
+
+\bibitem{cadene2024lerobot}
+R.~Cadene \emph{et~al.}, ``LeRobot: State-of-the-art machine learning for real-world robotics in PyTorch,'' 2024. [Online]. Available: \url{https://github.com/huggingface/lerobot}
+
+\end{thebibliography}
+
+\appendix[Work Distribution]
+\noindent\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.66\columnwidth}@{}}
+\toprule
+Member & Tasks\\
+\midrule
+Jason Redick & Literature review and project proposal; failure analysis of the imitation-learning policies; reinforcement-learning extension (chunked PPO from scratch and PPO fine-tuning from behavior cloning).\\
+\addlinespace
+Alexios\newline Kontothanassis & PushT environment and data setup; behavior-cloning training and evaluation code; chunk-length sweep and execution modes; Diffusion Policy reference evaluation; imitation-learning statistics and figures; presentations; report writing.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

@@ -1,0 +1,13 @@
+# K SEED ENV_STEPS OUTDIR MODE
+1 0 2000000 results_bcinit bcinit
+1 1 2000000 results_bcinit bcinit
+1 2 2000000 results_bcinit bcinit
+2 0 2000000 results_bcinit bcinit
+2 1 2000000 results_bcinit bcinit
+2 2 2000000 results_bcinit bcinit
+4 0 2000000 results_bcinit bcinit
+4 1 2000000 results_bcinit bcinit
+4 2 2000000 results_bcinit bcinit
+8 0 2000000 results_bcinit bcinit
+8 1 2000000 results_bcinit bcinit
+8 2 2000000 results_bcinit bcinit

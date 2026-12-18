@@ -1,0 +1,5 @@
+env_steps,decisions,success_rate,mean_final_coverage,mean_max_coverage,train_ep_coverage,minutes
+0,0,0.0,0.0889,0.2158,nan,0.14
+100096,12672,0.0,0.0889,0.2158,0.0853,0.47
+200000,25328,0.0,0.1471,0.2007,0.1226,0.87
+300032,38000,0.0,0.134,0.1877,0.1323,1.27

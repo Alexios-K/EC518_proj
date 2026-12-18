@@ -1,0 +1,23 @@
+{
+ "k": 8,
+ "seed": 1,
+ "env_steps": 2000000,
+ "n_envs": 16,
+ "steps_per_update": 4096,
+ "lr": 0.0001,
+ "lam_mode": "time",
+ "eval_every": 100000,
+ "eval_episodes": 50,
+ "eval_seed0": 100000,
+ "terminate_on_success": false,
+ "vec": "subproc",
+ "init": "rl/bc/k8_s1.zip",
+ "value_warmup": 100000,
+ "init_std": 0.08,
+ "target_kl": 0.02,
+ "out": "rl/results_bcinit/k8_s1",
+ "gamma_chunk": 0.9227446944279201,
+ "gae_lambda": 0.6634204312890623,
+ "n_steps": 32,
+ "batch_size": 128
+}

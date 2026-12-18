@@ -1,0 +1,110 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{pomerleau1989alvinn}
+\citation{ross2011dagger}
+\citation{zhao2023act}
+\citation{chi2023diffusion}
+\citation{pomerleau1989alvinn}
+\citation{ross2011dagger}
+\citation{mandlekar2021robomimic}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{1}{section.2}\protected@file@percent }
+\citation{zhao2023act}
+\citation{chi2023diffusion}
+\citation{liu2024bid}
+\citation{yuan2024unpacking}
+\citation{sutton1999options}
+\citation{sharma2017repeat}
+\citation{li2025qchunking}
+\citation{ren2024dppo}
+\citation{schulman2017ppo}
+\citation{zhao2023act}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Method}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Problem setup}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Chunk execution with $k=8$ and $m=4$. Each orange marker is a network query on one observation; the policy predicts 8 actions, the first 4 are executed (dark) and the rest discarded (light) before the next query.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:chunk}{{1}{2}{Chunk execution with $k=8$ and $m=4$. Each orange marker is a network query on one observation; the policy predicts 8 actions, the first 4 are executed (dark) and the rest discarded (light) before the next query}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Training objective}{2}{subsection.3.2}\protected@file@percent }
+\newlabel{eq:bc}{{2}{2}{Training objective}{equation.3.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Executing chunks}{2}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Policy network}{2}{subsection.3.4}\protected@file@percent }
+\citation{schulman2016gae}
+\citation{schulman2017ppo}
+\citation{zhao2023act}
+\citation{chi2023diffusion}
+\citation{raffin2021sb3}
+\citation{florence2021ibc}
+\citation{chi2023diffusion}
+\citation{chi2023diffusion}
+\citation{cadene2024lerobot}
+\citation{raffin2021sb3}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Chunked reinforcement learning}{3}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Demo-initialized RL}{3}{subsection.3.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-G}}Differences from prior work}{3}{subsection.3.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Experimental Setup}{3}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Task and data}{3}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Imitation-learning protocol}{3}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Reinforcement-learning protocol}{3}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Metrics and statistics}{3}{subsection.4.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Imitation-learning results. Mean $\pm $ standard error over three training seeds, 50 evaluation episodes each. At $k=1$ all modes coincide.}}{4}{table.1}\protected@file@percent }
+\newlabel{tab:bc}{{I}{4}{Imitation-learning results. Mean $\pm $ standard error over three training seeds, 50 evaluation episodes each. At $k=1$ all modes coincide}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}Results}{4}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Chunk length: rise, then collapse}{4}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Executing the chunk is what helps}{4}{subsection.5.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Failed episodes (seed-0 models) in which the pusher is frozen (moves $<5$\,px) for its last 100 steps.}}{4}{table.2}\protected@file@percent }
+\newlabel{tab:freeze}{{II}{4}{Failed episodes (seed-0 models) in which the pusher is frozen (moves $<5$\,px) for its last 100 steps}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Why execution helps: freezing}{4}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Compute and the Diffusion Policy reference}{4}{subsection.5.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Success rate (left) and final coverage (right) of BC policies versus chunk length $k$ (log scale), for three execution modes. Points are means over three training seeds with standard-error bars; each seed is evaluated on 50 episodes. The dashed line is the pretrained Diffusion Policy.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:curve}{{2}{5}{Success rate (left) and final coverage (right) of BC policies versus chunk length $k$ (log scale), for three execution modes. Points are means over three training seeds with standard-error bars; each seed is evaluated on 50 episodes. The dashed line is the pretrained Diffusion Policy}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Training versus execution. Bars are means over three seeds with standard-error bars; dots are individual seeds. The first two bars are the same network trained on 1 or 8 actions, both re-planning every step.}}{5}{figure.3}\protected@file@percent }
+\newlabel{fig:k1k8}{{3}{5}{Training versus execution. Bars are means over three seeds with standard-error bars; dots are individual seeds. The first two bars are the same network trained on 1 or 8 actions, both re-planning every step}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Reinforcement learning with chunks}{5}{subsection.5.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces PPO from scratch, 10M environment steps. Final coverage is the mean over the last 11 evaluations; mean $\pm $ standard error over three seeds. Std is the learned exploration standard deviation at 10M steps in normalized action units.}}{5}{table.3}\protected@file@percent }
+\newlabel{tab:rl}{{III}{5}{PPO from scratch, 10M environment steps. Final coverage is the mean over the last 11 evaluations; mean $\pm $ standard error over three seeds. Std is the learned exploration standard deviation at 10M steps in normalized action units}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces The same start state (environment seed 100006) run with $k=1$ (top, final coverage 0.06, failure) and with $k=8$ executing full chunks (bottom, final coverage 0.97, success). The red cross marks the commanded target position; the green T is the goal.}}{6}{figure.4}\protected@file@percent }
+\newlabel{fig:strips}{{4}{6}{The same start state (environment seed 100006) run with $k=1$ (top, final coverage 0.06, failure) and with $k=8$ executing full chunks (bottom, final coverage 0.97, success). The red cross marks the commanded target position; the green T is the goal}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Network calls per episode (log scale) versus success rate. Means and standard errors over three seeds.}}{6}{figure.5}\protected@file@percent }
+\newlabel{fig:compute}{{5}{6}{Network calls per episode (log scale) versus success rate. Means and standard errors over three seeds}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Demo-initialized RL}{6}{subsection.5.6}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces PPO from scratch: mean final coverage on the 50 evaluation start states versus environment steps. Lines are means over three seeds; bands show the minimum and maximum across seeds. Success stayed at zero throughout, except for one episode.}}{6}{figure.6}\protected@file@percent }
+\newlabel{fig:rl}{{6}{6}{PPO from scratch: mean final coverage on the 50 evaluation start states versus environment steps. Lines are means over three seeds; bands show the minimum and maximum across seeds. Success stayed at zero throughout, except for one episode}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces PPO fine-tuning from BC, 2M environment steps, three seeds. ``After'' is the mean of the last three evaluations; ``Change'' is After minus BC with a 95\% $t$-interval over seeds. ``Scratch'' is PPO from scratch at the same 2M-step budget. Successes count evaluation episodes after the policy starts training, out of 2850.}}{7}{table.4}\protected@file@percent }
+\newlabel{tab:bcinit}{{IV}{7}{PPO fine-tuning from BC, 2M environment steps, three seeds. ``After'' is the mean of the last three evaluations; ``Change'' is After minus BC with a 95\% $t$-interval over seeds. ``Scratch'' is PPO from scratch at the same 2M-step budget. Successes count evaluation episodes after the policy starts training, out of 2850}{table.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces PPO fine-tuning from BC: mean final coverage versus environment steps (step 0 is the BC policy). Lines are means over three seeds; bands show the minimum and maximum across seeds.}}{7}{figure.7}\protected@file@percent }
+\newlabel{fig:bcinit}{{7}{7}{PPO fine-tuning from BC: mean final coverage versus environment steps (step 0 is the BC policy). Lines are means over three seeds; bands show the minimum and maximum across seeds}{figure.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}Discussion and limitations}{7}{subsection.5.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Conclusion and Future Work}{7}{section.6}\protected@file@percent }
+\citation{li2025qchunking}
+\citation{liu2024bid}
+\bibcite{pomerleau1989alvinn}{1}
+\bibcite{ross2011dagger}{2}
+\bibcite{zhao2023act}{3}
+\bibcite{chi2023diffusion}{4}
+\bibcite{mandlekar2021robomimic}{5}
+\bibcite{liu2024bid}{6}
+\bibcite{yuan2024unpacking}{7}
+\bibcite{florence2021ibc}{8}
+\bibcite{sutton1999options}{9}
+\bibcite{sharma2017repeat}{10}
+\bibcite{li2025qchunking}{11}
+\bibcite{ren2024dppo}{12}
+\bibcite{schulman2017ppo}{13}
+\bibcite{schulman2016gae}{14}
+\bibcite{raffin2021sb3}{15}
+\bibcite{cadene2024lerobot}{16}
+\@writefile{toc}{\contentsline {section}{References}{8}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Appendix: Work Distribution}{8}{section*.2}\protected@file@percent }
+\gdef \@abspage@last{8}

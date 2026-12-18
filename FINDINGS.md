@@ -1,7 +1,10 @@
 # Findings: does action chunking alone help imitation learning on PushT?
 
 EC518 final project. All numbers below are produced by the scripts in this repo from `results.csv`,
-`results/episodes/*.json` and `failures/`. Last updated 2026-12-07.
+`results/episodes/*.json` and `failures/`. Last updated 2026-12-17.
+A second part, [Reinforcement learning with action chunks](#reinforcement-learning-with-action-chunks), asks
+the same question for PPO; its numbers come from `rl/results_10M/*/eval.csv`
+(PPO from scratch) and `rl/results_bcinit/*/eval.csv` (PPO initialized from behavior cloning).
 
 ## What was run
 
@@ -116,3 +119,169 @@ PNG and PDF versions of each figure are in `figs/`.
   from the CPU re-runs of the logged failures.
 - **Failure categories are rough.** They come from simple trajectory rules, checked against the filmstrips;
   one k=32 label was changed by hand.
+
+## Reinforcement learning with action chunks
+
+Does the same idea help an agent that learns from reward instead of demos? Code is in `rl/`.
+
+### What was run
+
+- **Environment** (`rl/envs.py`): `gym_pusht/PushT-v0` with **state** observations: agent (x, y), block (x, y)
+  and block angle as (sin, cos), scaled to [-1, 1]. This is not the 96×96 image the BC policies see.
+  - Reward: clip(coverage / 0.95, 0, 1) at every step.
+  - During training the episode does not end at success, so the best policy reaches the goal and stays there.
+    Without this change, finishing early would give up reward. Evaluation uses the env's normal termination.
+  - One decision = k env actions. The reward returned is their discounted sum.
+- **Agent** (`rl/train_ppo.py`): Stable-Baselines3 PPO.
+  - Separate 256×256 MLPs for the policy and the value function.
+  - lr 3e-4, clip 0.2, no entropy bonus, reward normalization.
+  - 16 parallel envs, ~4096 env steps per update, 10 epochs × 4 minibatches.
+- **Same for every k**:
+  - budget in *real env steps*: 10M per run
+  - discounting in real time: γ = 0.99 per env step, so 0.99^k per decision; GAE λ = 0.95^k
+  - env steps per update, so every k gets the same number of gradient steps
+- **Grid**: k ∈ {1, 2, 4, 8} × seeds {0, 1, 2} = 12 runs, CPU only, 17.0 node-hours in total.
+- **Evaluation**: every 100k env steps on the same 50 start states as the imitation runs (env seeds
+  100000–100049), using the policy's mean action, 300-step limit. Success means coverage ≥ 0.95, as above.
+  The number reported per run is the mean final coverage over its last 11 evaluations (9M–10M steps), which
+  smooths out evaluation noise.
+
+### Results
+
+Mean ± standard error across the 3 seeds. Policy std is the mean of the learned per-action exploration std
+at 10M steps, in the [-1, 1] action space (1.0 = 256 px).
+
+| k | success | final coverage | per seed | policy std at 10M | wall time / run |
+|---|---|---|---|---|---|
+| 1 | 0.00 | 0.17 ± 0.03 | 0.22, 0.14, 0.14 | 0.06 | 124 min |
+| 2 | 0.00 | 0.28 ± 0.04 | 0.26, 0.21, 0.36 | 0.12 | 83 min |
+| 4 | 0.00 | **0.41 ± 0.05** | 0.46, 0.46, 0.33 | 0.23 | 80 min |
+| 8 | 0.00 | 0.33 ± 0.03 | 0.39, 0.29, 0.30 | 0.45 | 53 min |
+
+An untrained policy reaches 0.11 final coverage. Across all 12 runs and all 101 evaluations each, only one
+episode succeeded: k=2 seed 2 at 10M.
+
+Figure: `rl/figs/coverage_vs_steps_10M.png` shows evaluation coverage and success vs. env steps, one line per
+k, with the band showing the min–max across seeds. Table: `rl/summary_10M.csv`.
+
+### Findings
+
+6. **PPO from scratch does not solve PushT in 10M steps, for any k.** The agents learn to push the block toward
+   the goal but not to line it up. Even the best setting (k=4, 0.41 coverage) is well below the weakest BC
+   policy from the first part (k=1, 0.56). The two are not a controlled comparison: the observations differ
+   (state vs. image) and so does the training signal.
+7. **Action chunks make PPO learn much faster.** Welch 95% intervals on the final-coverage difference
+   (3 vs. 3 seeds):
+   - k=4 − k=1: +0.25 [+0.09, +0.41], p = 0.01. Every k=4 seed beats every k=1 seed.
+   - k=8 − k=1: +0.16 [+0.05, +0.27], p = 0.02
+   - k=2 − k=1: +0.11 [−0.04, +0.26], p = 0.11
+   - k=1 hardly improves after 3M steps.
+
+   A likely reason is that one decision covers k steps, so credit for an action has to be passed back over
+   300/k decisions instead of 300. In the same way, random exploration noise held across a chunk moves the
+   agent coherently instead of jittering every step.
+8. **The pattern rises and then falls, as for imitation, but this grid can't place the peak.** k=4 is ahead of
+   k=8 (+0.09 [−0.07, +0.25], p = 0.19), but the seeds overlap. None of the runs has converged, so these are
+   learning speeds, not final performance:
+   - k=4 is still rising for two of its three seeds (about 0.40 → 0.47 over the last 3M steps).
+   - k=8 still explores heavily. Its exploration std is about 0.45 on every chunk position, against 0.23 for k=4.
+     A 2k-dimensional action space with an equal step budget means fewer decisions to learn from: 1.25M
+     decisions for k=8 vs. 10M for k=1.
+   - k=1 has the opposite problem: its std has fallen to 0.06, so it has settled early on a weak policy and
+     barely explores any more.
+9. **Longer chunks are also cheaper to train.** For the same env-step budget, k=8 runs took 53 min on average
+   vs. 124 min for k=1, because the network runs once per chunk instead of once per step. Runs landed on
+   different node types, so these times are rough.
+
+### PPO initialized from the demos
+
+Can RL improve on behavior cloning, and does chunking matter there too?
+- `rl/bc_pretrain.py` behavior-clones the PPO policy network on the demos, using state observations, with masked
+  MSE on the next k actions (30k steps).
+- `train_ppo.py --init` then fine-tunes it with PPO:
+  - lr 1e-4
+  - only the value function trains for the first 100k env steps; the policy stays frozen until then
+  - exploration std reset to 0.08 (`--init_std`)
+  - PPO updates stopped early at KL 0.02 (`--target_kl`)
+- Everything else is as in the scratch runs: same reward, discounting and evaluation.
+- **Grid**: k ∈ {1, 2, 4, 8} × seeds {0, 1, 2}, 2M env steps per run (`rl/plans/bcinit_grid.txt`,
+  `rl/results_bcinit/`), 2.7 CPU node-hours in total.
+
+**Results.** Mean ± SE across 3 seeds.
+- "BC only" is the evaluation at step 0, before any PPO update.
+- "After fine-tuning" is the mean of the last 3 evaluations (1.8M–2.0M steps).
+- "Change" is after fine-tuning minus BC only, with a 95% t-interval over the 3 seeds.
+- "Successes" counts successful evaluation episodes after the policy starts training, out of 2850.
+
+| k | BC only | after fine-tuning | per seed | change | lowest coverage per seed | successes | scratch PPO at 2M |
+|---|---|---|---|---|---|---|---|
+| 1 | 0.28 ± 0.02 | 0.32 ± 0.09 | 0.51, 0.22, 0.25 | +0.04 [−0.33, +0.42] | 0.18, 0.14, 0.10 | 1 | 0.12 |
+| 2 | 0.25 ± 0.01 | **0.40 ± 0.06** | 0.28, 0.42, 0.48 | +0.14 [−0.13, +0.42] | 0.15, 0.11, 0.18 | 3 | 0.15 |
+| 4 | 0.26 ± 0.01 | 0.12 ± 0.03 | 0.09, 0.18, 0.10 | **−0.14 [−0.21, −0.07]** | 0.08, 0.13, 0.10 | 1 | 0.14 |
+| 8 | 0.29 ± 0.00 | 0.21 ± 0.03 | 0.22, 0.27, 0.15 | −0.08 [−0.21, +0.05] | 0.20, 0.20, 0.12 | 10 | 0.16 |
+
+Figures:
+- `rl/figs/coverage_vs_steps_bcinit.png`: BC-initialized runs only, band = min–max over seeds. Use this one in
+  the paper.
+- `rl/figs/bcinit_vs_scratch_bcinit.png`: the same runs plus scratch PPO over the same steps (dashed).
+- Table: `rl/summary_bcinit.csv`.
+
+10. **BC on state observations is weak, and chunking barely changes it.**
+    - Coverage is 0.25–0.29 for every k. Success is 0 for k ≤ 2, 0.007 for k=4 and 0.04 for k=8.
+    - That is well below the image-based BC policies from the first part (0.56–0.69).
+    - These policies see a single state with no velocity, and MSE averages over the different ways the
+      demonstrators pushed the block.
+11. **Fine-tuning from BC behaves in opposite ways for short and long chunks.**
+    - **Short chunks (k = 1, 2) dip, then recover past BC.** Coverage drops to 0.10–0.18 within the first 0.5–0.8M
+      steps on every seed, then climbs back. By 2M steps it is above BC for k=2 on all 3 seeds (best 0.48), and
+      for k=1 on one seed (0.51).
+    - **Long chunks (k = 4, 8) decline and do not recover.** Coverage briefly rises, then falls below BC for all
+      6 runs. For k=4 the drop is significant on its own: −0.14 [−0.21, −0.07].
+    - **Grouped:** the change for k ≤ 2 averages +0.09 and for k ≥ 4 averages −0.11. The difference, +0.20
+      [+0.07, +0.34], p = 0.01 (Welch, 6 vs. 6 runs), comes from a grouping chosen after seeing the data, so it
+      is descriptive.
+    - **Starting from BC still helps at every k.** After 2M steps every BC-initialized setting is at or above
+      scratch PPO at the same budget (0.12–0.16). Most of the 10M-step scratch grid's gains came later than 2M.
+    - Neither approach produces real successes. Most of k=8's successes are its BC policy's own, in the first
+      evaluations after the policy starts training.
+12. **This reverses what chunking did for PPO from scratch (finding 7).** From scratch, longer chunks learned
+    faster. Starting from BC, they made the policy worse. A plausible explanation, not tested here:
+    - From scratch, the bottleneck is exploration and credit assignment over a long horizon. Chunks help both.
+    - From BC, the policy already behaves reasonably, so progress depends on precise local improvements. With
+      k=8 the policy outputs 16 numbers instead of 2. With the env-step budget per update held fixed, each
+      update also sees only 512 decisions instead of 4096. Both make the policy-gradient estimate noisier, so
+      updates drift away from the BC policy faster than the critic can guide them back.
+    - The dip-and-recover pattern of k ≤ 2 looks like the usual "unlearning" at the start of RL fine-tuning, before
+      the critic is accurate. The long-chunk runs may simply need longer than 2M steps to recover. That would
+      need longer runs to check.
+13. **A single seed would have given the opposite conclusion.** The 1M-step smoke test (k=1 and k=8, seed 0,
+    `rl/results_bcinit_smoke_std08/`) showed k=8 improving from 0.30 to 0.46 while k=1 fell to 0.24. In the grid
+    the same k=8 seed-0 setup continued to 2M ends at 0.22, the other k=8 seeds decline, and k=1 seed 0 ends at
+    0.51. Evaluations of one run swing by ±0.1 from one 100k-step evaluation to the next, so single-seed curves
+    are not reliable here. Figure: `rl/figs/bcinit_vs_scratch_smoke.png`.
+14. **Two problems with fine-tuning from BC, found by the smoke tests and fixed in the code.**
+    - **`reset_to_state` misplaces the block.** gym_pusht sets the block's position before its angle, so loading
+      a stored demo state moves the block about 87 px. The demo final states reach 0.85 coverage as stored but
+      0.15 after `reset_to_state`. BC trained on those inputs was no better than an untrained policy (0.16 / 0.09
+      coverage for k=1 / k=8). `bc_pretrain.py` now uses the stored states directly.
+    - **The exploration noise was too large.** The BC policy's own std of 0.22 (about 57 px per step) cuts the k=8
+      BC policy's coverage from 0.27 to 0.09. PPO, which only learns from the noisy policy, then dragged the
+      deterministic policy down: 0.30 → 0.21 in 200k steps. At std 0.08 the noisy BC policy covers 0.34.
+
+### Caveats (RL)
+
+- **3 seeds per k** with Welch intervals on 4–5 values. The k=4 vs. k=8 ordering in particular is not
+  established.
+- **Not converged.** The comparison is at a fixed 10M env-step budget. A larger budget could change the ranking,
+  especially for k=8.
+- **One set of hyperparameters** (SB3 defaults plus the real-time γ and λ above), tuned for no particular k.
+  No entropy bonus, which may be why k=1 stopped exploring so early.
+- **Reward is coverage only.** It gives no signal until the block overlaps the goal, and none for the agent
+  being near the block. Reward shaping would likely help every k, but it would also change the task.
+- **State observations**, unlike the image-based imitation results.
+- **Demo-initialized runs: 3 seeds at 2M steps.** The long-chunk runs had not leveled off, so this budget may
+  understate how well they eventually recover. The intervals for single k values are wide, except for k=4.
+- **Fine-tuning settings were chosen after looking at results.** The exploration std (0.08) and KL limit were
+  picked after the first smoke test collapsed, using the same 50 evaluation start states. They were set once
+  for all k, not tuned per k, but they were not fixed in advance either. A std or learning rate scaled with the
+  action dimension (2k) might treat long chunks more fairly.

@@ -1,0 +1,3 @@
+# K SEED ENV_STEPS OUTDIR
+1 0 200000 results_smoke
+8 0 200000 results_smoke

@@ -1,0 +1,19 @@
+{
+ "k": 8,
+ "seed": 0,
+ "env_steps": 200000,
+ "n_envs": 16,
+ "steps_per_update": 4096,
+ "lr": 0.0003,
+ "lam_mode": "time",
+ "eval_every": 100000,
+ "eval_episodes": 50,
+ "eval_seed0": 100000,
+ "terminate_on_success": false,
+ "vec": "subproc",
+ "out": "rl/results_smoke/k8_s0",
+ "gamma_chunk": 0.9227446944279201,
+ "gae_lambda": 0.6634204312890623,
+ "n_steps": 32,
+ "batch_size": 128
+}

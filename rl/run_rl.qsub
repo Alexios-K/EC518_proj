@@ -1,0 +1,42 @@
+#!/bin/bash -l
+# CPU job array: one task = one PPO run (k, seed), 16 parallel envs on one 16-core node. No GPU.
+# Task i runs line i of the plan (comments ignored).
+#   qsub -t 1-2  -v PLAN=rl/plans/smoke.txt rl/run_rl.qsub    # 200k-step smoke test, k=1 and k=8
+#   qsub -t 1-12 -v PLAN=rl/plans/grid.txt  rl/run_rl.qsub    # full grid: k=1,2,4,8 x seeds 0,1,2, 3M env steps
+#   qsub -t 1-12 -v PLAN=rl/plans/grid_10M.txt rl/run_rl.qsub  # same grid at 10M env steps (~16 node-hours)
+#   qsub -t 1-2  -v PLAN=rl/plans/bcinit_smoke.txt rl/run_rl.qsub  # demo-initialized PPO smoke test (k=1, k=8)
+#   qsub -t 1-12 -v PLAN=rl/plans/bcinit_grid.txt  rl/run_rl.qsub  # demo-initialized grid, 2M env steps per run
+# Plan columns: K SEED ENV_STEPS OUTDIR [MODE]. MODE=bcinit first behavior-clones the PPO actor on the demos
+# (rl/bc_pretrain.py -> rl/bc/k{K}_s{SEED}.zip, reused if present), then fine-tunes it with PPO.
+# Idempotent: a run whose model.zip exists is skipped.
+#$ -P rlvn
+#$ -N pusht_rl
+#$ -pe omp 16
+#$ -l h_rt=06:00:00
+#$ -j y
+#$ -o /projectnb/rlvn/students/alexiosk/final_proj/logs/$JOB_NAME.$JOB_ID.$TASK_ID.log
+
+set -euo pipefail
+cd /projectnb/rlvn/students/alexiosk/final_proj
+set +u; source env.sh; conda deactivate; conda activate /projectnb/rlvn/students/alexiosk/final_proj/.env_rl; set -u
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+: "${PLAN:?pass -v PLAN=rl/plans/<file>.txt}"
+LINE=$(grep -v '^\s*#' "$PLAN" | grep -v '^\s*$' | sed -n "${SGE_TASK_ID}p")
+[ -n "$LINE" ] || { echo "no line $SGE_TASK_ID in $PLAN"; exit 1; }
+read -r K SEED STEPS OUTDIR MODE <<< "$LINE"; MODE=${MODE:-scratch}
+OUT=rl/$OUTDIR/k${K}_s${SEED}
+echo "task $SGE_TASK_ID of job $JOB_ID on $(hostname) at $(date): K=$K SEED=$SEED STEPS=$STEPS OUT=$OUT MODE=$MODE NSLOTS=$NSLOTS"
+if [ -f "$OUT/model.zip" ]; then echo "already finished -> skipping"; exit 0; fi
+if [ "$MODE" = "bcinit" ]; then
+    BC=rl/bc/k${K}_s${SEED}.zip
+    [ -f "$BC" ] || python rl/bc_pretrain.py --k "$K" --seed "$SEED" --out "$BC"
+    # fine-tuning: lower LR so early noisy advantages don't wreck the BC policy, and 100k env steps of
+    # critic-only warm-up (the critic starts untrained) before the actor is allowed to move.
+    # Exploration std 0.08 (BC k=8 coverage: 0.34 at std 0.08 vs. 0.09 at BC's own 0.22, which made the policy
+    # collapse once the actor unfroze), and a KL cap so one update can't move far from the current policy.
+    python rl/train_ppo.py --k "$K" --seed "$SEED" --env_steps "$STEPS" --n_envs 16 --out "$OUT" \
+        --init "$BC" --lr 1e-4 --value_warmup 100000 --init_std 0.08 --target_kl 0.02
+else
+    python rl/train_ppo.py --k "$K" --seed "$SEED" --env_steps "$STEPS" --n_envs 16 --out "$OUT"
+fi
+echo "done at $(date)"

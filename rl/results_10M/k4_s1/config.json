@@ -1,0 +1,21 @@
+{
+ "k": 4,
+ "seed": 1,
+ "env_steps": 10000000,
+ "n_envs": 16,
+ "steps_per_update": 4096,
+ "lr": 0.0003,
+ "lam_mode": "time",
+ "eval_every": 100000,
+ "eval_episodes": 50,
+ "eval_seed0": 100000,
+ "terminate_on_success": false,
+ "vec": "subproc",
+ "init": null,
+ "value_warmup": 0,
+ "out": "rl/results_10M/k4_s1",
+ "gamma_chunk": 0.96059601,
+ "gae_lambda": 0.8145062499999999,
+ "n_steps": 64,
+ "batch_size": 256
+}
